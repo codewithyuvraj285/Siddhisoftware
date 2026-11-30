@@ -77,3 +77,13 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - Schedule a Demo availability (demo length, weekdays, working hours, break, days ahead, minimum notice, time-zone list) comes from Admin > Settings > "Schedule a Demo". `assets/schedule.js` keeps defaults only as a safety net.
 - Contact page and Schedule page pictures: Admin > Settings > Schedule section (`contactImage`, `scheduleImage`).
 - Cache version is `?v=51`.
+
+## v61
+- Home page: the Insights (blog) section was removed; Case studies now sits in its place (after About, before FAQ). Blog posts are still reachable from the menu/footer and the Blog list page.
+- 40+ labels that were hard-coded (section kickers like "Products / Services / Case studies", landing-page headings, "Schedule a Demo", "Watch Video", "Video coming soon" etc.) are now lines in Admin > Settings > Website labels. New settings: `subService` (services sub-text) and `ctaDemo` (bottom band 2nd button).
+- Cache version is `?v=61`.
+
+## v62
+- Fixed: long page titles (for example "IOT APPLICATION DEVELOPMENTS") no longer break in the middle of a word on service/product/solution pages; hero title size scales with the screen.
+- Tested in a real browser (Chromium) at 375 / 768 / 1440 px: all list and detail pages, contact form, chatbot, Schedule a Demo booking, header dropdowns, hero picker, mobile menu, Admin login and every Admin tab. No JS errors, no broken images, no sideways scrolling.
+- Cache version is `?v=62`.
