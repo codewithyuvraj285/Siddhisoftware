@@ -1,3 +1,37 @@
+/* v53 Website fonts: header / titles / long reading fonts come from Admin > Fonts (settings fontHeader, fontTitle, fontBody, fontTitleW).
+   Empty = the old brand font (Caladea). Fonts are Google Fonts, loaded on demand. */
+(()=>{
+const OK=/^[A-Za-z0-9 ]{2,40}$/,BRAND="'Caladea',Cambria,Georgia,'Noto Sans Devanagari',serif",
+SERIF=['Playfair Display','Merriweather','Lora','Source Serif 4','DM Serif Display','Cormorant Garamond','Libre Baskerville','Caladea','PT Serif','Noto Serif','EB Garamond','Crimson Pro','Bitter','Roboto Slab'],
+done={};
+function load(n){if(done[n])return;done[n]=1;const q=n.replace(/ /g,'+'),tries=['family='+q+':wght@300;400;500;600;700;800','family='+q+':wght@400;700','family='+q];let i=0;
+ const go=()=>{const l=document.createElement('link');l.rel='stylesheet';l.dataset.skf=n;l.href='https://fonts.googleapis.com/css2?'+tries[i]+'&display=swap';l.onerror=()=>{l.remove();if(++i<tries.length)go()};document.head.appendChild(l)};go()}
+const stack=n=>n?"'"+n+"','Noto Sans Devanagari',"+(SERIF.includes(n)?'serif':'sans-serif'):BRAND;
+function apply(s){s=s||{};const g=k=>OK.test(String(s[k]||'').trim())?String(s[k]).trim():'',H=g('fontHeader'),T=g('fontTitle'),B=g('fontBody'),w=parseInt(s.fontTitleW,10),
+ W=w>=100&&w<=900?Math.round(w/100)*100:0,old=document.getElementById('sk-fonts'),R=document.documentElement;
+ if(!H&&!T&&!B){if(old)old.remove();R.removeAttribute('data-skf');return}
+ [H,T,B].forEach(n=>n&&load(n));
+ const X='html[data-skf] body',TT=':is(h1,h2,h3,h4,h5,h6,.pr,.stats b,.stair span,.ft2-stk span,.kick,.wkh,.bi,.sh h2,.hl h2,.hm h1)',
+ css=':root{--f:'+stack(B)+'}'+
+ X+'{font-family:'+stack(B)+'!important}'+
+ X+' *{font-family:inherit!important}'+
+ X+' :is(code,pre,kbd,samp){font-family:ui-monospace,Menlo,Consolas,monospace!important}'+
+ X+' :is(.ann,.hd,.hd *){font-family:'+stack(H)+'!important}'+
+ X+' '+TT+'{font-family:'+stack(T)+'!important'+(W?';font-weight:'+W+'!important':'')+'}'+'html[data-skf][data-skhs] body :is(.nav>a,.dd>button){font-size:var(--skhs)!important;padding-left:calc(var(--skhs)*.75)!important;padding-right:calc(var(--skhs)*.75)!important;letter-spacing:.005em!important}html[data-skf][data-skhs] body .tools .btn.sm{font-size:var(--skhs)!important;padding-left:calc(var(--skhs)*1.1)!important;padding-right:calc(var(--skhs)*1.1)!important}';
+ let st=old;if(!st){st=document.createElement('style');st.id='sk-fonts'}st.textContent=css;document.head.appendChild(st);R.setAttribute('data-skf','1');fitSoon()}
+/* keep the header on one line with any header font: shrink the menu text a little only when it would overflow */
+let ft=0;
+function fit(){const R=document.documentElement;R.removeAttribute('data-skhs');R.style.removeProperty('--skhs');if(!R.hasAttribute('data-skf'))return;
+ const h=document.querySelector('.hin'),a=document.querySelector('.hin .nav>a, .hin .dd>button');if(!h||!a||innerWidth<981)return;
+ if(h.scrollWidth<=h.clientWidth+1)return;let sz=parseFloat(getComputedStyle(a).fontSize)||12;R.setAttribute('data-skhs','1');
+ while(sz>8.5){sz-=.5;R.style.setProperty('--skhs',sz+'px');if(h.scrollWidth<=h.clientWidth+1)break}}
+const fitSoon=()=>{clearTimeout(ft);ft=setTimeout(()=>requestAnimationFrame(fit),60)};
+addEventListener('resize',fitSoon);addEventListener('load',fitSoon);try{document.fonts&&document.fonts.ready.then(fitSoon);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitSoon)}catch(e){}
+window.SKFonts={apply,fit:fitSoon};
+try{const c=JSON.parse(localStorage.getItem('sk_fonts')||'null');if(c)apply(c)}catch(e){}
+window.SKFonts.save=s=>{try{localStorage.setItem('sk_fonts',JSON.stringify({fontHeader:s.fontHeader||'',fontTitle:s.fontTitle||'',fontBody:s.fontBody||'',fontTitleW:s.fontTitleW||''}))}catch(e){}};
+})();
+
 /* Siddhi Softwares website. Plain HTML/CSS/JS, no build step.
    Content comes from the backend (config.js -> API_BASE). If the backend is not reachable, demo content from assets/demo-data.js is shown. */
 (()=>{
@@ -98,7 +132,9 @@ const lpPlay=n=>`<svg viewBox="0 0 24 24" width="${n||20}" height="${n||20}" ari
 const safeSrc=u=>{u=String(u||'').trim();return/^(https?:\/\/|\/\/|\/uploads\/|uploads\/|assets\/)/i.test(u)?u:''};
 const lpHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h};
 /* product / industry card (home, product list and the landing page) */
-function lcard(i,cur){const n=cur&&cur.id===i.id;return`<a class="lp-card lr${n?' on':''}" href="${url(i)}"><span class="lp-cimg">${(i.image||FALLIMG[i.type])?`<img src="${esc(i.image||FALLIMG[i.type])}" alt="${esc(i.title)}" loading="lazy">`:`<i class="lp-cph"></i>`}</span><span class="lp-cbody"><span class="lp-cic">${lic(iconFor(i),24)}</span>${i.type==='casestudy'&&i.client?`<small class="lp-cl">${esc(i.client)}</small>`:''}${i.type==='post'&&(i.category||i.date)?`<small class="lp-cl">${esc(i.category||'')}</small>`:''}<b>${esc(i.title)}</b>${i.type==='casestudy'&&i.metric?`<span class="lp-cm">${esc(i.metric)}</span>`:''}<em>${n?TV('lpHere','You are here'):TV('explore','Explore')} ${lpArrow()}</em></span></a>`}
+/* Industries section: every word starts with a capital, rest small (ENERGY AND POWER -> Energy And Power; MLM etc. kept) */
+function tcase(t){t=String(t==null?'':t);const up=t===t.toUpperCase()&&/[A-Z]/.test(t),ACR=['MLM','IT','API','AI','CRM','ERP','SMS'];return t.replace(/[^\s\-\/]+/g,w=>up&&!ACR.includes(w)?w.charAt(0)+w.slice(1).toLowerCase():w.charAt(0).toUpperCase()+w.slice(1))}
+function lcard(i,cur){const n=cur&&cur.id===i.id;return`<a class="lp-card lr${n?' on':''}" href="${url(i)}"><span class="lp-cimg">${(i.image||FALLIMG[i.type])?`<img src="${esc(i.image||FALLIMG[i.type])}" alt="${esc(i.type==='industry'?tcase(i.title):i.title)}" loading="lazy">`:`<i class="lp-cph"></i>`}</span><span class="lp-cbody"><span class="lp-cic">${lic(iconFor(i),24)}</span>${i.type==='casestudy'&&i.client?`<small class="lp-cl">${esc(i.client)}</small>`:''}${i.type==='post'&&(i.category||i.date)?`<small class="lp-cl">${esc(i.category||'')}</small>`:''}<b>${esc(i.type==='industry'?tcase(i.title):i.title)}</b>${i.type==='casestudy'&&i.metric?`<span class="lp-cm">${esc(i.metric)}</span>`:''}<em>${n?TV('lpHere','You are here'):TV('explore','Explore')} ${lpArrow()}</em></span></a>`}
 /* ===== v50: ONE landing design for every page type (product, service, solution, industry, case study, blog, job, page) ===== */
 const TYPEK={product:['Product','Industry Solutions'],service:['Service','Our Services'],solution:['Solution','Ready Solution'],industry:['Industry','Industries We Serve'],post:['Guide','Insights'],casestudy:['Case Study','Case Study'],job:['Role','Careers'],page:['Page','Siddhi Softwares'],location:['Location','Locations']};
 const FALLIMG={job:'assets/img/p/team-api.jpg',page:'assets/img/p/team-eng.jpg',location:'assets/img/p/team-eng.jpg',service:'assets/img/p/team-eng.jpg',solution:'assets/img/p/team-eng.jpg',industry:'assets/img/p/team-eng.jpg',post:'assets/img/p/team-eng.jpg',product:'assets/img/p/team-eng.jpg',casestudy:'assets/img/p/team-eng.jpg'};
@@ -194,7 +230,7 @@ ${pub('product').length?`<section class="sec" id="products" ${secOn('products')?
 ${pub('tech').length?`<section class="sec" id="tech" ${secOn('tech')?'':'hidden'}><div class="w"><h2 style="text-align:center">${esc(s.techTitle||'Technologies we work with')}</h2></div><div class="mqw">${mq(pub('tech').map(tchip))}${mq(pub('tech').slice().reverse().map(tchip),1)}</div></section>`:''}
 ${pl.length?`<section class="sec" id="plans" ${secOn('plans')?'':'hidden'}><div class="w"><h2 style="text-align:center">${esc(s.planTitle)}</h2><div class="plans">${pl.map(p=>`<div class="plan${p.featured?' rec':''}">${p.featured?`<span class="badge">${TV('recommended','RECOMMENDED')}</span>`:''}<h3>${esc(p.title)}</h3><p class="sv">${esc(p.excerpt)}</p><div class="pr">₹ ${esc(p.price)}<small>${esc(p.period)}</small>${p.oldPrice?`<s>₹${esc(p.oldPrice)}</s>`:''}</div><a class="btn ghost sm" href="contact.html?quote=1&plan=${encodeURIComponent(p.title)}">${TV('getPlan','Get this plan')}</a></div>`).join('')}</div></div></section>`:''}
 <section class="sec soft" ${secOn('ratings')?'':'hidden'}><div class="w trust"><div><h2>${esc(s.trustTitle)}</h2><div class="rate">${rt.map(a=>`<div><b>${esc(a[0])}</b><i>${stars(s.rating||5)}</i> ${esc(a[1]||'')}</div>`).join('')}</div></div><div class="mqw lite">${mq(cl.map(logoOnly))}</div></div></section>
-<section class="sec" ${secOn('industries')?'':'hidden'}><div class="w">${lhd(TV('homeIndK','Industries'),SV('headIndustry','Industries we serve'))}<div class="lp-cards">${pub('industry').map(x=>lcard(x)).join('')}</div></div></section>
+<section class="sec" ${secOn('industries')?'':'hidden'}><div class="w">${lhd(TV('homeIndK','Industries'),tcase(SV('headIndustry','Industries we serve')))}<div class="lp-cards">${pub('industry').map(x=>lcard(x)).join('')}</div></div></section>
 <section class="sec soft" ${secOn('cases')?'':'hidden'}><div class="w">${lhd(TV('homeCaseK','Case studies'),SV('headCase','Case studies'))}<div class="lp-cards">${cs.map(x=>lcard(x)).join('')}</div>${lall('casestudy')}</div></section>
 <section class="sec" ${secOn('process')?'':'hidden'}><div class="w"><h2>${SV('processTitle','How we work')}</h2><ol class="steps">${pr.map(a=>`<li><h3>${esc(a[0])}</h3><p class="lead">${esc(a[1]||'')}</p></li>`).join('')}</ol></div></section>
 ${ts.length?`<section class="sec soft" ${secOn('stories')?'':'hidden'}><div class="w"><h2>${esc(s.storiesTitle)}</h2><div class="g g3">${ts.map(t=>`<div class="story"><i>${stars(t.metric)}</i><q>${esc(t.title)}</q><small>${esc(t.client)}</small></div>`).join('')}</div></div></section>`:''}
@@ -242,8 +278,8 @@ if(PAGE==='home'){const o={'@context':'https://schema.org','@type':'Organization
 if(!loc){if(/^G-[A-Z0-9]+$/i.test(s.gaId||'')){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+s.gaId;H.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',s.gaId)}
 if(s.headCode){const t=document.createElement('template');t.innerHTML=s.headCode;[...t.content.childNodes].forEach(n=>{if(n.nodeName==='SCRIPT'){const c=document.createElement('script');[...n.attributes].forEach(a=>c.setAttribute(a.name,a.value));c.text=n.text;H.append(c)}else H.append(n)})}}}
 const lazyImgs=h=>{let n=0;return String(h).replace(/<img\s/g,m=>++n<=4?m:'<img loading="lazy" decoding="async" ')};
-const loadDemo=()=>window.DEMO?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='assets/demo-data.js?v=51';x.onload=x.onerror=()=>r();document.head.append(x)});
-(async()=>{let down=false;if(API){try{const ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(()=>ac.abort(),8000);const r=await fetch(API+'/api/public',{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(tm);if(r.ok){const j=await r.json();if(j&&j.items&&j.settings)db=j;else down=true}else down=true}catch(e){down=true}}if(!db.items.length){await loadDemo();db=window.DEMO||db}window.SITE_DB=db;window.SITE_TX=TX;applyTexts();try{const ic=document.querySelector('link[rel=icon]'),lg=db.settings&&db.settings.logo;if(ic&&lg)ic.href=String(lg).replace(/^\/assets\//,'assets/')}catch(e){}
+const loadDemo=()=>window.DEMO?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='assets/demo-data.js?v=53';x.onload=x.onerror=()=>r();document.head.append(x)});
+(async()=>{let down=false;if(API){try{const ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(()=>ac.abort(),8000);const r=await fetch(API+'/api/public',{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(tm);if(r.ok){const j=await r.json();if(j&&j.items&&j.settings)db=j;else down=true}else down=true}catch(e){down=true}}if(!db.items.length){await loadDemo();db=window.DEMO||db}window.SITE_DB=db;window.SITE_TX=TX;applyTexts();try{window.SKFonts.apply(db.settings);window.SKFonts.save(db.settings)}catch(e){}try{const ic=document.querySelector('link[rel=icon]'),lg=db.settings&&db.settings.logo;if(ic&&lg)ic.href=String(lg).replace(/^\/assets\//,'assets/')}catch(e){}
 let okr=true;try{document.getElementById('app').innerHTML=lazyImgs(({home,list:listPage,detail,contact,schedule}[PAGE])())}catch(e){okr=false;console.error('[SIDDHI] page render failed',e);document.getElementById('app').innerHTML='<div class="boot"><p>Sorry, this page could not load properly.</p><p><a class="btn" href="javascript:location.reload()">Reload</a> <a class="btn ghost" href="index.html">Go home</a></p></div>'}
 if(okr)try{seo()}catch(e){console.warn('SEO',e)}
 if(API&&down){console.warn('[SIDDHI] Backend not reachable at '+API+'. Showing demo content. Start it:  cd backend && node server.js');if(/^(localhost|127\.)/.test(location.hostname)){const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;padding:8px 14px;font:13px system-ui;text-align:center';b.textContent='Backend not reachable at '+API+' (showing demo content). Run: cd backend && node server.js';document.body.append(b)}}
