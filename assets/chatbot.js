@@ -107,6 +107,10 @@ function best(t,pool){const w=words(t);let b=null,bs=0;
   if(sc>bs){bs=sc;b=i}}
  return b}
 const list=t=>pub(t).slice(0,8).map(i=>nice(i.title));
+/* Industries: these two stay hidden in the first list and only appear after tapping "View all". */
+const HIDE_IND=['energy-and-power','transport-and-logistics'],VIEW_ALL='View all';
+const indShort=()=>pub('industry').filter(i=>!HIDE_IND.includes(i.slug)).map(i=>nice(i.title));
+const indAll=()=>pub('industry').map(i=>nice(i.title));
 const phoneOk=v=>String(v).replace(/\D/g,'').length>=8;
 const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const MENU=['Plan my project','Our services','Ready solutions','Pricing','Book a demo'];
@@ -119,7 +123,7 @@ const PLAN=['who','need','stage','budget','time','name','phone','email','how'];
 const prog=()=>{const i=PLAN.indexOf(S.step),b=$('sksb');if(i>=0&&S.lead.kind!=='callback')b.textContent='Step '+(i+1)+' of '+PLAN.length+' · about 1 minute';else b.textContent=T('subtitle','Ask about services, pricing or support')};
 function startPlan(need){S.lead={kind:'plan'};if(need)S.lead.need=need;S.step=need?'stage':'who';prog();
  if(need)return later('Good choice: '+need+'. Where are you in this project right now?',['Just an idea','I have requirements','Upgrading existing software','Need a team for ongoing work','Start over']);
- later('Let us find the right fit for you. Which best describes your business?',[...pub('industry').slice(0,6).map(i=>nice(i.title)),'Something else','Start over'])}
+ later('Let us find the right fit for you. Which best describes your business?',[...indShort().slice(0,6),VIEW_ALL,'Something else','Start over'])}
 function startCall(){S.lead={kind:'callback',need:'Call back request'};S.step='name';prog();later('Happy to help. Our team will call you. What is your name?',['Start over'])}
 function reco(){const L=S.lead,it=best((L.need||'')+' '+(L.who||''),[...pub('service'),...pub('solution')])||best(L.who||'',pub('industry'));L.reco=it?nice(it.title):'';
  S.step='reco';prog();
@@ -134,6 +138,7 @@ async function send(){const L=S.lead;let ok=true;
  if(!API)return later(T('demo','Demo mode: nothing was sent. Once the backend is connected, your details will reach our team.'),menu());
  const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.'),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
 function step(t){const L=S.lead;
+ if(S.step==='who'&&eq(t,VIEW_ALL))return later('All industries we work with. Tap yours:',[...indAll(),'Something else','Start over']);
  if(eq(t,'Start over')){S.step='';S.lead={};prog();return later('No problem. What would you like to do?',menu())}
  switch(S.step){
  case 'who':L.who=t.slice(0,80);return ask('need','What do you need? Tap one, or type your own.',[...list('service').slice(0,6),'Ready-made solution','Not sure yet','Start over']);
@@ -159,7 +164,7 @@ function answer(t){const v=vars(),s=db().settings||{};
  if(/^(main menu|menu|home|back)$/i.test(t))return['What would you like to know?',menu()];
  if(/our services|services|what do you do|what we do|offer/i.test(t))return['We work in these areas. Tap one to know more:',[...list('service'),'Plan my project']];
  if(/solution|ready|product|erp|software for/i.test(t)&&!best(t,pub('service')))return['Ready solutions you can start with quickly. Tap one:',[...list('solution'),...list('product').slice(0,2),'Plan my project']];
- if(/industr|sector|who do you (work|serve)/i.test(t))return['We build for these industries. Tap yours:',[...list('industry').slice(0,7),'Plan my project']];
+ if(/industr|sector|who do you (work|serve)/i.test(t))return['We build for these industries. Tap yours:',[...indShort().slice(0,7),VIEW_ALL,'Plan my project']];
  if(/price|pricing|cost|plan|charge|rate|how much|fees/i.test(t)){const pl=pub('plan').map(p=>nice(p.title));return['Custom software is priced after a free consultation, with a written scope and fixed cost, so you pay only for what you need.'+(pl.length?'\n\nFor our ready solutions we offer: '+pl.join(', ')+'.':''),['Get a quote','Book a demo','Our services','Main menu']]}
  if(/demo|meeting|schedule|appointment|book a call|video call|zoom|google meet/i.test(t))return[T('demoMsg','You can book a free 30-minute demo with our team. Choose a date and time on our demo calendar.'),[{t:'Open demo calendar',href:'schedule.html'},'Get a quote','Main menu']];
  if(/rating|review|google|trusted|testimonial/i.test(t))return['Our customers rate us '+(s.rating||'4.7')+' on Google. We keep every project in writing, with demos every week, and support after launch.',['Plan my project','Case studies','Main menu']];
@@ -171,6 +176,7 @@ function answer(t){const v=vars(),s=db().settings||{};
  const it=best(t);if(it)return[infoOf(it),itemOpts(it)];
  return null}
 function user(t){t=t.trim();if(!t||busy)return;S.msgs.push({role:'customer',text:t});queue.push({role:'customer',text:t});bubble('customer',t);qr.replaceChildren();save();inp.value='';flush();
+ if(eq(t,VIEW_ALL)&&!S.step)return later('All industries we work with. Tap yours:',[...indAll(),'Plan my project']);
  if(S.step)return step(t);
  if(/^(plan my project|get a quote|yes, continue)$/i.test(t)||eq(t,T('quoteAsk','Get a quote'))||/^(i need|i want|need|want) .*(software|app|website|portal|system)/i.test(t))return startPlan();
  if(/^get a quote for this$/i.test(t)){const l=[...S.msgs].reverse().find(m=>m.role==='bot'&&/^[^\n]+: /.test(m.text)),k=l&&byTitle(l.text.split(':')[0]);return startPlan(k?nice(k.title):'')}

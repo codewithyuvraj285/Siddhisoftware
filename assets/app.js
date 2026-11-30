@@ -1,12 +1,12 @@
 /* v53 Website fonts: header / titles / long reading fonts come from Admin > Fonts (settings fontHeader, fontTitle, fontBody, fontTitleW).
    Empty = the old brand font (Caladea). Fonts are Google Fonts, loaded on demand. */
 (()=>{
-const OK=/^[A-Za-z0-9 ]{2,40}$/,BRAND="'Caladea',Cambria,Georgia,'Noto Sans Devanagari',serif",
+const OK=/^(?:[A-Za-z0-9 ]{2,40}|sans-serif)$/,SYS="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans Devanagari',sans-serif",BRAND="'Caladea',Cambria,Georgia,'Noto Sans Devanagari',serif",
 SERIF=['Playfair Display','Merriweather','Lora','Source Serif 4','DM Serif Display','Cormorant Garamond','Libre Baskerville','Caladea','PT Serif','Noto Serif','EB Garamond','Crimson Pro','Bitter','Roboto Slab'],
 done={};
-function load(n){if(done[n])return;done[n]=1;const q=n.replace(/ /g,'+'),tries=['family='+q+':wght@300;400;500;600;700;800','family='+q+':wght@400;700','family='+q];let i=0;
+function load(n){if(done[n]||n==='sans-serif')return;done[n]=1;const q=n.replace(/ /g,'+'),tries=['family='+q+':wght@300;400;500;600;700;800','family='+q+':wght@400;700','family='+q];let i=0;
  const go=()=>{const l=document.createElement('link');l.rel='stylesheet';l.dataset.skf=n;l.href='https://fonts.googleapis.com/css2?'+tries[i]+'&display=swap';l.onerror=()=>{l.remove();if(++i<tries.length)go()};document.head.appendChild(l)};go()}
-const stack=n=>n?"'"+n+"','Noto Sans Devanagari',"+(SERIF.includes(n)?'serif':'sans-serif'):BRAND;
+const stack=n=>n==='sans-serif'?SYS:n?"'"+n+"','Noto Sans Devanagari',"+(SERIF.includes(n)?'serif':'sans-serif'):BRAND;
 function apply(s){s=s||{};const g=k=>OK.test(String(s[k]||'').trim())?String(s[k]).trim():'',H=g('fontHeader'),T=g('fontTitle'),B=g('fontBody'),w=parseInt(s.fontTitleW,10),
  W=w>=100&&w<=900?Math.round(w/100)*100:0,old=document.getElementById('sk-fonts'),R=document.documentElement;
  if(!H&&!T&&!B){if(old)old.remove();R.removeAttribute('data-skf');return}
@@ -17,6 +17,7 @@ function apply(s){s=s||{};const g=k=>OK.test(String(s[k]||'').trim())?String(s[k
  X+' *{font-family:inherit!important}'+
  X+' :is(code,pre,kbd,samp){font-family:ui-monospace,Menlo,Consolas,monospace!important}'+
  X+' :is(.ann,.hd,.hd *){font-family:'+stack(H)+'!important}'+
+ X+' .hd .logo .brand-text{font-family:'+BRAND+'!important;font-weight:700!important;letter-spacing:.02em!important;text-transform:none!important}'+
  X+' '+TT+'{font-family:'+stack(T)+'!important'+(W?';font-weight:'+W+'!important':'')+'}'+'html[data-skf][data-skhs] body :is(.nav>a,.dd>button){font-size:var(--skhs)!important;padding-left:calc(var(--skhs)*.75)!important;padding-right:calc(var(--skhs)*.75)!important;letter-spacing:.005em!important}html[data-skf][data-skhs] body .tools .btn.sm{font-size:var(--skhs)!important;padding-left:calc(var(--skhs)*1.1)!important;padding-right:calc(var(--skhs)*1.1)!important}';
  let st=old;if(!st){st=document.createElement('style');st.id='sk-fonts'}st.textContent=css;document.head.appendChild(st);R.setAttribute('data-skf','1');fitSoon()}
 /* keep the header on one line with any header font: shrink the menu text a little only when it would overflow */
