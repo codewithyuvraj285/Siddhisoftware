@@ -1,0 +1,119 @@
+/* ===== Siddhi home hero (scroll hero): everything is scoped under #heroRunway so the rest of the site is untouched ===== */
+#heroRunway{--bg:#ece3ff;--bg2:#f6f1ff;--soft:#e2d5ff;--ink:#1d1240;--mut:#6a5b92;--pur:#6d3df0;--pur2:#a45cf7;--amb:#f6a200;--ln:rgba(109,61,240,.16);--f:"Plus Jakarta Sans",system-ui,"Noto Sans Devanagari",sans-serif;--hh:92px;
+  font:400 16px/1.6 var(--f);color:var(--ink);-webkit-text-size-adjust:100%}
+#heroRunway,#heroRunway *{box-sizing:border-box}
+#heroRunway img{max-width:100%;height:auto;display:block}
+#heroRunway a{color:inherit;text-decoration:none}
+#heroRunway h1,#heroRunway h2,#heroRunway h3{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+#heroRunway :focus-visible{outline:2px solid var(--pur);outline-offset:3px}
+@media(max-width:980px){#heroRunway{--hh:76px}}
+#heroRunway{height:340vh;position:relative}
+#heroRunway .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#6531a8,#4d34a0,#7048b4);background-size:300% 300%;animation:hrFlow 16s ease-in-out infinite}
+@keyframes hrFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#heroRunway .glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(34% 40% at 50% 50%,rgba(170,116,225,.85),rgba(170,116,225,0) 70%);animation:hrDrift 14s ease-in-out infinite alternate;will-change:transform}
+#heroRunway .glow.g2{background:radial-gradient(30% 36% at 50% 50%,rgba(135,76,206,.75),rgba(135,76,206,0) 70%);animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes hrDrift{0%{transform:translate(-28%,-12%) scale(1)}50%{transform:translate(8%,16%) scale(1.15)}100%{transform:translate(30%,-8%) scale(.95)}}
+.rm #heroRunway .stage,.rm #heroRunway .glow{animation:none}
+#heroRunway #threads{position:absolute;inset:0;width:100%;height:100%}
+#heroRunway .wash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#heroRunway .layer{position:absolute;inset:0}
+#heroRunway .sig{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,5vw,90px);text-align:left;padding:calc(var(--hh) + 20px) clamp(22px,5vw,80px) 130px}
+#heroRunway .logoTravel{flex:none;width:clamp(170px,19vw,300px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vw,16px);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 10px 30px rgba(109,61,240,.22))}
+#heroRunway .lt-tri{width:52%;height:auto;transform-origin:50% 50%}
+#heroRunway .lt-word{width:76%;height:auto}
+#heroRunway .copy{max-width:760px;transform-origin:50% 50%}
+#heroRunway .eyebrow{margin:0 0 20px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-weight:600;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#e9dcff}
+#heroRunway .eyebrow .hi{display:inline-block;padding:6px 20px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);font:500 clamp(1.15rem,1.7vw,1.5rem)/1.5 "Noto Sans Devanagari",var(--f);letter-spacing:0;text-transform:none;color:#ffe2a6}
+#heroRunway .copy h1{color:#fff;font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+#heroRunway .copy h1 em{font-style:normal;background:linear-gradient(100deg,#ffe29a,#ffb43a 55%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#heroRunway .lede{margin:22px 0 0;max-width:600px;font-size:clamp(1rem,1.6vw,1.28rem);color:#ebe2ff;font-weight:400}
+#heroRunway .btn-ghost{display:inline-block;margin-top:34px;padding:15px 34px;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;font-weight:600;position:relative;overflow:hidden;z-index:0;transition:color .35s}
+#heroRunway .btn-ghost::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+#heroRunway .btn-ghost:hover{color:#6531a8}
+#heroRunway .btn-ghost:hover::before{transform:none}
+#heroRunway .eyebrow,#heroRunway .copy h1,#heroRunway .lede,#heroRunway .btn-ghost{opacity:0;animation:hrFadeUp 1s cubic-bezier(.2,.7,.2,1) forwards}
+#heroRunway .eyebrow{animation-delay:.05s}
+#heroRunway .copy h1{animation-delay:.2s}
+#heroRunway .lede{animation-delay:.4s}
+#heroRunway .btn-ghost{animation-delay:.6s}
+html.intro:not(.go-copy) #heroRunway .eyebrow,html.intro:not(.go-copy) #heroRunway .copy h1,html.intro:not(.go-copy) #heroRunway .lede,html.intro:not(.go-copy) #heroRunway .btn-ghost{animation:none;opacity:0}
+html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunway .scroll-cue{visibility:hidden}
+.go-copy #heroRunway .ticker,.go-copy #heroRunway .scroll-cue{animation:hrFadeOnly 1.4s ease}
+@keyframes hrFadeOnly{from{opacity:0}}
+@keyframes hrFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#heroRunway .ticker{position:absolute;left:0;right:0;bottom:64px;height:64px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#heroRunway .tk-track{display:flex;align-items:center;gap:clamp(38px,6vw,84px);width:max-content;height:100%;animation:hrMarq 38s linear infinite}
+#heroRunway .tk-track img{height:42px;width:auto;max-width:150px;object-fit:contain;opacity:.7;filter:brightness(0) invert(1);transition:opacity .3s}
+#heroRunway .tk-track img:hover{opacity:1}
+@keyframes hrMarq{to{transform:translateX(-50%)}}
+#heroRunway .scroll-cue{position:absolute;bottom:20px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#d9c8ff}
+#heroRunway .scroll-cue i{width:1px;height:24px;background:linear-gradient(#fff,transparent);animation:hrCue 1.8s ease-in-out infinite}
+@keyframes hrCue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#heroRunway .board{opacity:0;pointer-events:none}
+#heroRunway .cross{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#heroRunway .cross line{stroke:rgba(109,61,240,.28);stroke-width:1}
+#heroRunway .tex,#heroRunway .qtitle{position:absolute;opacity:0;z-index:2;pointer-events:none}
+#heroRunway .tex{color:var(--ink);width:clamp(140px,16vw,230px);white-space:nowrap}
+#heroRunway .tex.tl{left:4%;top:calc(var(--hh) + 3%)}
+#heroRunway .tex.tr{right:4%;top:calc(var(--hh) + 3%);text-align:right}
+#heroRunway .tex.tr svg{margin-left:auto}
+#heroRunway .tex.bl{left:4%;bottom:5%}
+#heroRunway .tex.br{right:4%;bottom:5%;text-align:right}
+#heroRunway .tex.br .lab{justify-content:flex-end}
+#heroRunway .tex.br svg{margin-left:auto}
+#heroRunway .tex .lab{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:7px}
+#heroRunway .gd{width:6px;height:6px;border-radius:50%;background:var(--pur);box-shadow:0 0 10px var(--pur2);animation:hrPulse 1.8s infinite}
+@keyframes hrPulse{50%{opacity:.35}}
+#heroRunway .tex .big{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0;color:var(--ink)}
+#heroRunway .leadrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.7rem;color:var(--mut)}
+#heroRunway .leadrow .o{width:6px;height:6px;border-radius:50%;background:var(--pur)}
+#heroRunway .leadrow .bar{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pur),transparent);flex:1}
+#heroRunway .qtitle{text-align:center;width:clamp(120px,17vw,230px)}
+#heroRunway .qtitle .t{font-size:clamp(1.3rem,3.2vw,2.8rem);font-weight:600;letter-spacing:-.03em;line-height:1.02;color:var(--ink)}
+#heroRunway .qtitle .m{margin-top:10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pur);font-weight:600}
+#heroRunway .qtitle .m em{font-style:normal;margin-right:4px}
+#heroRunway .qtitle.tl{left:calc(25% - clamp(60px,8.5vw,115px));top:calc(25% - 30px)}
+#heroRunway .qtitle.tr{left:calc(75% - clamp(60px,8.5vw,115px));top:calc(25% - 30px)}
+#heroRunway .qtitle.bl{left:calc(25% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
+#heroRunway .qtitle.br{left:calc(75% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
+#heroRunway .hub{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(109,61,240,.35);opacity:0;z-index:4;box-shadow:0 8px 30px rgba(109,61,240,.25)}
+#heroRunway .hub .arc{position:absolute;inset:-9px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--pur);animation:hrSpin 5s linear infinite}
+@keyframes hrSpin{to{transform:rotate(360deg)}}
+#heroRunway .hub .dot{position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 40px rgba(164,92,247,.3)}
+#heroRunway .hubmark{width:44px;height:auto;position:relative}
+#heroRunway .qbtn{position:absolute;width:50%;height:50%;display:block;z-index:1;background:transparent;transition:background .45s ease}
+#heroRunway .qbtn.tl{left:0;top:0}
+#heroRunway .qbtn.tr{right:0;top:0}
+#heroRunway .qbtn.bl{left:0;bottom:0}
+#heroRunway .qbtn.br{right:0;bottom:0}
+#heroRunway .board.live{pointer-events:auto}
+#heroRunway .board.live .qbtn:hover,#heroRunway .board.live .qbtn:focus-visible{background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#9560d0,#6531a8,#7048b4);background-size:300% 300%;animation:hrFlow 6s ease-in-out infinite}
+#heroRunway .tex svg{transition:filter .35s}
+#heroRunway .board:has(.qbtn.tl:hover) .tex.tl svg,#heroRunway .board:has(.qbtn.tr:hover) .tex.tr svg,#heroRunway .board:has(.qbtn.br:hover) .tex.br svg{filter:brightness(0) invert(1)}
+#heroRunway .qtitle .t,#heroRunway .qtitle .m,#heroRunway .tex,#heroRunway .tex .lab,#heroRunway .tex .big,#heroRunway .leadrow{transition:color .35s}
+#heroRunway .board:has(.qbtn.tl:hover) :is(.qtitle.tl,.tex.tl) :is(.t,.m,.lab,.big,.leadrow),#heroRunway .board:has(.qbtn.tr:hover) :is(.qtitle.tr,.tex.tr) :is(.t,.m,.lab,.big,.leadrow),#heroRunway .board:has(.qbtn.bl:hover) :is(.qtitle.bl,.tex.bl) :is(.t,.m,.lab,.big,.leadrow),#heroRunway .board:has(.qbtn.br:hover) :is(.qtitle.br,.tex.br) :is(.t,.m,.lab,.big,.leadrow){color:#fff}
+#heroRunway .board:not(.live) .qbtn{pointer-events:none}
+@media(max-width:900px){
+  #heroRunway .sig{flex-direction:column;text-align:center;padding-top:calc(var(--hh) + 14px);gap:18px}
+  #heroRunway .logoTravel{width:150px}
+  #heroRunway .lede{margin:18px auto 0}
+}
+@media(max-width:760px){
+  #heroRunway .tex{display:none}
+  #heroRunway .qtitle .m{font-size:.6rem}
+  #heroRunway .hub{width:60px;height:60px;margin:-30px 0 0 -30px}
+  #heroRunway .hubmark{width:32px}
+  #heroRunway .ticker{bottom:54px}
+  #heroRunway .copy h1{font-size:clamp(2.3rem,12vw,3.6rem)}
+}
+#heroRunway .copy h1.rot{font-size:clamp(2rem,3.5vw,3.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.12;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .28em}
+#heroRunway .copy h1.rot b{display:inline-block;font-weight:700;background:linear-gradient(90deg,#ffe2a6,#ffb347 60%,#ff9ad5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.06em;transition:opacity .26s,transform .26s}
+#heroRunway .copy h1.rot b.out{opacity:0;transform:translateY(10px)}
+@media(max-width:900px){
+  #heroRunway .copy h1.rot{justify-content:center}
+  #heroRunway .eyebrow{justify-content:center}
+}
+
+/* reset site-wide .t button style inside the hero (quadrant titles) */
+#heroRunway .qtitle .t{height:auto;border:0;border-radius:0;background:transparent;width:auto;cursor:inherit;font-size:clamp(1.3rem,3.2vw,2.8rem);font-weight:600;line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
+#heroRunway .qtitle .m{display:block}
