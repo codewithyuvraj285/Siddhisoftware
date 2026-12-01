@@ -1051,3 +1051,6 @@ body .hd .logo img{height:clamp(26px,2.3vw,34px)!important;width:auto!important}
 
 /* v57: "Siddhi Softwares" in the header is a fixed brand style (Caladea bold); it is NOT affected by Admin > Fonts */
 html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!important;font-weight:700!important;text-transform:none!important}
+
+/* floating icons: use supplied logo images as-is */
+.fab .wa,.fab .ml{background:transparent;border:0;box-shadow:none;overflow:visible}.fab .wa:after{display:none}.fab img{object-fit:contain}
