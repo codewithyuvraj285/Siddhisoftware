@@ -1067,7 +1067,7 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 .ft2-grid{padding-top:clamp(26px,3.4vw,38px)!important;padding-bottom:18px!important;gap:clamp(18px,2.4vw,32px)!important}
 .ft2 h4{margin-bottom:14px!important;padding-bottom:9px!important}
 .ft2-col ul{gap:7px!important}.ft2-brand p{margin-bottom:14px!important;line-height:1.6!important}.ft2-logo{margin-bottom:10px!important}
-.ft2-s{width:38px!important;height:38px!important}
+
 .ft2-contact{gap:8px!important}.ft2-contact h4{margin-bottom:6px!important}
 .ft2-c{padding:8px 12px!important;gap:11px!important;border-radius:12px!important}.ft2-ci{width:34px!important;height:34px!important;border-radius:10px!important}.ft2-c small{margin-bottom:3px!important}
 .ft2 .ver{padding:14px 0 12px!important;margin:0!important}.ft2 .ver form{margin-top:8px!important}.ft2 .ver .msg{margin:4px 0 0!important}
@@ -1111,3 +1111,50 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 @media(max-width:1180px){.ft2-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.ft2-grid{grid-template-columns:1fr 1fr!important}.ft2-stk span{width:27px!important}}
 @media(max-width:700px){.ft2-contact{grid-template-columns:1fr!important}.ft2-c:nth-of-type(n){grid-column:auto!important}.ft2-c b{font-size:13px!important}.ft2-contact h4{margin-bottom:2px!important}}
+
+/* ===== v63: hero redesign (centered, grid frame, glowing rays). Only the home hero. Colours unchanged. ===== */
+.hero.hv.hv2{display:flex;align-items:center;justify-content:center;min-height:clamp(600px,100vh,860px);padding:0}
+.hero.hv.hv2 .hv-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;max-width:980px;width:100%;margin:0 auto;padding:clamp(112px,15vh,140px) 22px clamp(130px,19vh,190px)}
+.hv2 .hv-bg:before{opacity:.18}
+.hv2 .hv-bg .g1{left:-10%;top:-30%;opacity:.22}.hv2 .hv-bg .g2{right:-10%;top:-10%;opacity:.16}.hv2 .hv-bg .g3{left:30%;bottom:-40%;opacity:.2}
+/* framed grid, like a blueprint */
+.hv-frame{position:absolute;z-index:1;pointer-events:none;top:104px;bottom:0;left:50%;width:min(1120px,calc(100% - 48px));transform:translateX(-50%);border:1px solid rgba(255,255,255,.14);border-bottom:0;background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);background-size:80px 80px;background-position:center top;-webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 55%,transparent 100%)}
+.hv-frame b{position:absolute;top:-11px;width:21px;height:21px;opacity:.75}
+.hv-frame b:before,.hv-frame b:after{content:"";position:absolute;background:#fff}
+.hv-frame b:before{left:10px;top:0;width:1px;height:21px}.hv-frame b:after{top:10px;left:0;height:1px;width:21px}
+.hv-frame .c1{left:-11px}.hv-frame .c2{right:-11px}
+/* glowing rays rising from the bottom, ending in the logo triangle */
+.hv-rays{position:absolute;z-index:1;left:50%;bottom:0;width:min(1180px,130%);height:min(44%,400px);transform:translateX(-50%);pointer-events:none;-webkit-mask:radial-gradient(ellipse 62% 100% at 50% 100%,#000 38%,transparent 78%);mask:radial-gradient(ellipse 62% 100% at 50% 100%,#000 38%,transparent 78%)}
+.hv-rays:before{content:"";position:absolute;left:12%;right:12%;bottom:-30%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,70,.34),rgba(200,90,230,.22) 48%,transparent 74%);filter:blur(30px);animation:hv2glow 7s ease-in-out infinite alternate}
+.hv-rays-in{position:absolute;inset:0;background:linear-gradient(90deg,#6f7bff,#b66bff 30%,#ff7ac0 58%,#ffb347 82%,#ffd27a);background-size:180% 100%;-webkit-mask:repeating-conic-gradient(from 270deg at 50% 100%,#000 0 .55deg,transparent .55deg 1.7deg);mask:repeating-conic-gradient(from 270deg at 50% 100%,#000 0 .55deg,transparent .55deg 1.7deg);opacity:.75;animation:hv2shift 14s ease-in-out infinite alternate}
+.hv-tri{position:absolute;left:50%;bottom:0;width:clamp(96px,11vw,150px);aspect-ratio:1/.87;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 1px,rgba(255,255,255,.05) 1px 4px),linear-gradient(180deg,#fff,#ffd27a 55%,#f6a200);filter:drop-shadow(0 0 28px rgba(255,190,90,.55));opacity:.9}
+@keyframes hv2glow{from{opacity:.6;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes hv2shift{from{background-position:0 0}to{background-position:100% 0}}
+/* brand row (smaller, tidy) */
+.hv2 .hv-brand{margin:0 0 clamp(18px,3vh,30px);justify-content:center;flex-wrap:nowrap;gap:clamp(10px,1.4vw,18px)}
+body .hv2 .hv-mark{width:clamp(54px,5.4vw,78px)}
+body .hv2 .hv-word-img{width:clamp(86px,8.4vw,126px);transform:none}
+/* headline */
+.hv2 .hv-rot{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.28em 14px;margin:0;font:600 clamp(2.2rem,5.4vw,4.4rem)/1.08 var(--f);letter-spacing:-.035em;color:#fff}
+.hv2 .hv-rot:before{display:none}
+.hv2 .hv-rot span{color:#fff}
+.hv2 .hv-rot b{font-weight:700;background:linear-gradient(90deg,#ffe2a6,#ffb347 60%,#ff9ad5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.06em}
+/* description: plain text, no box */
+.hv2 .hv-copy{display:flex;flex-direction:column;align-items:center;margin:clamp(14px,2.4vh,22px) 0 0;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;animation:hvin 1s .35s cubic-bezier(.2,.7,.2,1) both}
+.hv2 .hv-dev{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);font:500 .95rem/1.5 "Noto Sans Devanagari",var(--f);color:#ffe2a6;-webkit-text-fill-color:#ffe2a6;background-clip:padding-box}
+.hv2 .hv-desc{margin:0;max-width:54ch;font-size:clamp(.92rem,1.1vw,1rem);font-weight:400;line-height:1.65;color:rgba(255,255,255,.8)}
+.hv2 .hv-acts{justify-content:center;margin-top:clamp(22px,3.6vh,32px)}
+.hv2 .hv-acts .btn{padding:13px 28px;border-radius:999px}
+.hv2 .hv-trust{justify-content:center;margin-top:clamp(18px,3vh,26px);padding:8px 20px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(max-width:700px){.hv-frame{width:calc(100% - 24px);background-size:56px 56px}.hv-rays{width:170%;height:38%}.hv2 .hv-acts{width:100%}.hv2 .hv-acts .btn{flex:1 1 150px;text-align:center;padding:13px 18px}.hv2 .hv-trust{gap:6px 14px;padding:9px 16px}.hero.hv.hv2 .hv-in{padding-top:112px}}
+@media(prefers-reduced-motion:reduce){.hv-rays:before,.hv-rays-in,.hv2 .hv-copy{animation:none}}
+@media(max-width:700px){.hv2 .hv-acts .btn{white-space:nowrap;padding:13px 12px;font-size:.8rem;letter-spacing:.06em}}
+
+/* v64: hero - no triangle, no white grid frame, bigger logo */
+.hv-tri,.hv-frame{display:none!important}
+body .hv2 .hv-mark{width:clamp(86px,9vw,136px)}
+body .hv2 .hv-word-img{width:clamp(110px,11vw,170px)}
+@media(max-width:560px){body .hv2 .hv-mark{width:clamp(92px,28vw,124px)}body .hv2 .hv-word-img{width:clamp(120px,40vw,160px)}}
+
+/* v65: hero - rays (lining effect) removed */
+.hv-rays{display:none!important}
