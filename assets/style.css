@@ -1054,3 +1054,11 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 
 /* floating icons: use supplied logo images as-is */
 .fab .wa,.fab .ml{background:transparent;border:0;box-shadow:none;overflow:visible}.fab .wa:after{display:none}.fab img{object-fit:contain}
+
+/* v13: floating buttons smaller and perfectly aligned (same size, same right edge, one column) */
+:root{--fb:44px;--fr:14px}
+.fab{right:var(--fr)!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;gap:10px!important;width:var(--fb)}
+.fab a{width:var(--fb)!important;height:var(--fb)!important}
+.skc-btn{right:var(--fr)!important;bottom:calc(14px + 2*var(--fb) + 20px + env(safe-area-inset-bottom,0px))!important;width:var(--fb)!important;height:var(--fb)!important;padding:5px!important;border-width:2px!important}
+@media(max-width:560px){:root{--fb:40px;--fr:10px}.skc-btn{bottom:calc(14px + 2*var(--fb) + 20px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:560px){.skc{padding-bottom:env(safe-area-inset-bottom,0px)}}
