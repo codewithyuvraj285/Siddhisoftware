@@ -145,6 +145,17 @@ const DEFS=[['Discuss','We understand your goal, users and budget.'],['Plan','Yo
 const iconFor=i=>{const k=String(i.category||'').toLowerCase();if(IL[k]||IC[k])return k;const t=(i.slug+' '+i.title).toLowerCase();return/transport|truck|tms|logistic/.test(t)?'truck':/school|educat|exam|student/.test(t)?'school':/clinic|hospital|health/.test(t)?'shield':/power|plant|energy|solar|iot/.test(t)?'bolt':/chat|sms/.test(t)?'chat':/mobile|apk|\bapp\b/.test(t)?'app':/web|website|portal|store|commerce/.test(t)?'web':/\bapi\b|cloud|host|saas/.test(t)?'link':/brand|market|seo/.test(t)?'chart':/mlm|retail|billing|gst/.test(t)?'cash':/consult|offshore|startup|team|agile/.test(t)?'users':'code'};
 const emT=t=>{const w=String(t).trim().split(/\s+/),l=w.pop();return w.length?`${esc(w.join(' '))} <em>${esc(l)}</em>`:`<em>${esc(l)}</em>`};
 const shortT=(s,n)=>{s=String(s||'').replace(/[.:]+$/,'');return s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'')};
+function enhancePost(root){const tx=n=>(n.textContent||'').trim();
+ const first=root.firstElementChild;if(first&&first.tagName==='P')first.classList.add('pb-lead');
+ root.querySelectorAll('ol').forEach(o=>o.classList.add('pb-ol'));root.querySelectorAll('ul').forEach(u=>u.classList.add('pb-ul'));
+ root.querySelectorAll('p').forEach(p=>{if(/^Read next/i.test(tx(p)))p.classList.add('pb-next')});
+ /* runs of 3+ simple sections (heading + one short paragraph) become numbered cards, like the How we work block */
+ {const kids=[...root.children],isCta=h=>/^(Need help|Where Siddhi|Why Siddhi|How to get started)/i.test(tx(h));let i=0;
+  while(i<kids.length){const run=[];let j=i;while(j<kids.length&&kids[j].tagName==='H2'&&!isCta(kids[j])&&kids[j+1]&&kids[j+1].tagName==='P'&&tx(kids[j+1]).length<=320&&(!kids[j+2]||kids[j+2].tagName==='H2')){run.push([kids[j],kids[j+1]]);j+=2}
+   if(run.length>=3){const ol=document.createElement('ol');ol.className='pb-ol pb-steps';run.forEach(([h,p])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=tx(h).replace(/[.:]+$/,'')+'. ';li.append(b);while(p.firstChild)li.append(p.firstChild);ol.append(li)});run[0][0].before(ol);run.forEach(([h,p])=>{h.remove();p.remove()});i=kids.indexOf(run[run.length-1][1])+1}else i++}}
+ const hs=[...root.querySelectorAll(':scope > h2')];
+ hs.forEach(h=>{if(!/^(Need help|Where Siddhi|Why Siddhi|How to get started)/i.test(tx(h)))return;const box=document.createElement('div');box.className='pb-cta';h.before(box);let n=h;while(n&&!(n!==h&&n.tagName==='H2')){const nx=n.nextElementSibling;box.append(n);n=nx}});
+ return root.innerHTML}
 function derive(i){const t=i.type,o={steps:[],feats:[],chips:[],menu:[]};
  const root=new DOMParser().parseFromString('<div>'+(i.body||'')+'</div>','text/html').body.firstChild,tx=n=>(n&&n.textContent||'').replace(/\s+/g,' ').trim(),
  kill=n=>{if(!n)return;const p=n.previousElementSibling;if(p&&/^H[1-4]$/.test(p.tagName))p.remove();n.remove()};
@@ -154,7 +165,7 @@ function derive(i){const t=i.type,o={steps:[],feats:[],chips:[],menu:[]};
   if(ol)o.steps=[...ol.children].slice(0,4).map(li=>{const st=li.querySelector('strong'),h=st?tx(st).replace(/[.:]+$/,''):shortT(tx(li),24);return[h,tx(li).replace(tx(st),'').trim()]});
   if(ul)o.feats=[...ul.children].slice(0,8).map(tx);kill(ol);kill(ul);o.chips=o.feats.slice(0,2).map(f=>shortT(f,30));o.menu=o.feats.slice(0,5).map(f=>f.split(/\s+/).slice(0,3).join(' '))}
  else if(t==='post'){const hs=[...root.querySelectorAll('h2')];if(hs.length>=3)o.steps=hs.slice(0,4).map(h=>{let p=h.nextElementSibling;while(p&&p.tagName!=='P')p=p.nextElementSibling;return[tx(h).replace(/^\d+[.)]\s*/,''),cut(p?tx(p):'',95)]})}
- o.body=root.innerHTML;return o}
+ o.body=t==='post'?enhancePost(root):root.innerHTML;return o}
 function landing(i){
  const t=i.type,isP=t==='product',isC=t==='casestudy',rich=['service','solution','industry'].includes(t),isPost=t==='post',vid=(isP||isC)&&i.steps,TK=TYPEK[t]||TYPEK.page,
  D=(isP||isC)&&i.steps?null:derive(i),h1=i.title.length>46?esc(i.title):emT(i.title),first=String(i.title).trim().split(/\s+/)[0].toUpperCase(),S=db.settings,
