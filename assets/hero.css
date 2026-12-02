@@ -143,3 +143,44 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
   #heroRunway .copy h1.rot{font-size:clamp(1.5rem,7.5vw,2.1rem)}
   #heroRunway .copy h1.rot b{font-size:clamp(1.35rem,6.6vw,1.9rem)}
 }
+
+/* ===== v71: loading % counter, hub turns purple at 100%, quadrant fill fixes ===== */
+/* % counter: starts at the bottom-left while the hero copy is on screen, glides under the centre hub while the 4-box board appears */
+#heroRunway .pct{position:absolute;left:0;top:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 16px 8px;border-radius:14px;background:#fff;border:1px solid rgba(109,61,240,.35);box-shadow:0 8px 26px rgba(109,61,240,.22);color:#6247ab;line-height:1;will-change:transform;transition:background .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
+#heroRunway .pct small{font:600 .56rem/1 var(--f);letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+#heroRunway .pct b{font:700 1.35rem/1.1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#heroRunway .pct b i{font-style:normal;display:inline-block;min-width:1.65ch;text-align:right}
+#heroRunway .pct.full{background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#6531a8);border-color:rgba(255,255,255,.75);color:#fff;box-shadow:0 8px 30px rgba(98,71,171,.45)}
+html.intro:not(.go-copy) #heroRunway .pct{visibility:hidden}
+.go-copy #heroRunway .pct{animation:hrFadeOnly 1.2s ease}
+
+/* centre hub: white until 100%, then the same purple as the hero panel */
+#heroRunway .hub::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#6531a8);opacity:0;transition:opacity .5s ease}
+#heroRunway .hub{transition:border-color .5s ease,box-shadow .5s ease}
+#heroRunway .hub.full{border-color:rgba(255,255,255,.85);box-shadow:0 8px 34px rgba(98,71,171,.5),0 0 0 4px rgba(98,71,171,.14)}
+#heroRunway .hub.full::before{opacity:1}
+
+/* quadrant fill: the centre hub must not steal the hover, and neighbouring boxes overlap by 1px so no hairline/cut shows on the shared edges */
+#heroRunway .hub{pointer-events:none}
+#heroRunway .qbtn{width:calc(50% + 1px);height:calc(50% + 1px)}
+#heroRunway .qbtn.tl{left:0;top:0}
+#heroRunway .qbtn.tr{right:0;top:0}
+#heroRunway .qbtn.bl{left:0;bottom:0}
+#heroRunway .qbtn.br{right:0;bottom:0}
+@media(max-width:760px){
+  #heroRunway .pct{padding:6px 13px 7px;border-radius:12px}
+  #heroRunway .pct b{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){#heroRunway .pct,#heroRunway .hub::before{transition:none}}
+
+/* ===== v74: loading % = plain Siddhi-yellow numbers (no box), shown only after the visitor scrolls ===== */
+#heroRunway .pct{padding:0;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:#f6a200!important;gap:3px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;text-shadow:0 2px 14px rgba(19,10,46,.35)}
+#heroRunway .pct.show{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+#heroRunway .pct small{display:none}
+#heroRunway .pct b{font-size:1.7rem;color:#f6a200}
+#heroRunway .pct.full,#heroRunway .pct.full small,#heroRunway .pct.full b{color:#f6a200!important;background:none!important;border:0!important;box-shadow:none!important}
+.go-copy #heroRunway .pct{animation:none}
+/* quadrant fill must always reach the centre lines (a generic .tl rule used to cap it at 430px) */
+#heroRunway .qbtn,#heroRunway .tl{max-height:none;overflow:visible;padding:0;gap:0}
+@media(max-width:760px){#heroRunway .pct b{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){#heroRunway .pct{transition:none}}

@@ -45,8 +45,8 @@ function flush(extra){if(!API||!S.msgs.some(m=>m.role==='customer')||(!queue.len
 /* --- UI ---------------------------------------------------------------- */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const root=el('div','skc-root');
-root.innerHTML=`<button class="skc-btn" id="skb" aria-label="Chat"><img src="assets/logo.png" alt="" width="44" height="38"></button>
-<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><img id="ski2" src="assets/logo.png" alt="" width="40" height="35"><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
+root.innerHTML=`<button class="skc-btn" id="skb" aria-label="Chat"><img src="assets/logo.png" alt="" width="44" height="38"><span class="skc-dot" id="skd" aria-hidden="true"></span></button>
+<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><span class="skc-logo"><img id="ski2" src="assets/logo.png" alt="Siddhi Softwares" width="40" height="35"></span><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
 document.body.append(root);
 const $=id=>document.getElementById(id),log=$('skl'),qr=$('skq'),inp=$('ski');
 function refresh(){
@@ -54,6 +54,7 @@ function refresh(){
  root.hidden=!show;if(!show){$('skp').hidden=true;$('skb').hidden=false;return}
  const icon=s.chatIcon||'assets/logo.png';
  root.querySelectorAll('#skb img,#ski2').forEach(i=>i.src=icon);
+ root.style.setProperty('--skicon','url("'+new URL(icon,location.href).href.replace(/["\\]/g,'')+'")');
  $('skb').setAttribute('aria-label',T('chatLabel','Chat'));
  $('sknm').textContent=T('name','Siddhi Assistant');
  $('sksb').textContent=T('subtitle','Ask about services, pricing or support');
@@ -185,10 +186,10 @@ function user(t){t=t.trim();if(!t||busy)return;S.msgs.push({role:'customer',text
  const ex=byTitle(t);if(ex)return later(infoOf(ex),itemOpts(ex));
  const a=answer(t);if(a)return later(a[0],a[1]);
  later(T('fallback','I could not find that on our website. Would you like our team to call you back?'),['Talk to our team','Plan my project','Our services'])}
-function open(){const p=$('skp');p.hidden=false;$('skb').hidden=true;
+function open(){const p=$('skp');p.hidden=false;$('skb').hidden=true;$('skd').hidden=true;
  if(!S.msgs.length){const g=TX('greeting','Namaste! I am the {name}. Tell me what you are looking for and I will guide you. Just tap an option below.');S.msgs.push({role:'bot',text:g});queue.push({role:'bot',text:g});save()}
  log.replaceChildren();S.msgs.forEach(m=>bubble(m.role,m.text));if(S.msgs.length<2)quick(menu());inp.focus()}
-function close(){const p=$('skp');p.hidden=true;$('skb').hidden=false;resetChat();prog();$('skb').focus()}
+function close(){const p=$('skp');p.hidden=true;$('skb').hidden=false;$('skd').hidden=false;resetChat();prog();$('skb').focus()}
 $('skb').onclick=open;$('skx').onclick=close;$('skf').onsubmit=e=>{e.preventDefault();user(inp.value)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('skp').hidden)close()});
 })();
