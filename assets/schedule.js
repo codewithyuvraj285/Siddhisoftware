@@ -18,7 +18,7 @@ const applyCfg=()=>{const x=(window.SITE_DB&&window.SITE_DB.settings)||{},num=(v
   SCH.title=T('schedTitle',SCH.title);SCH.minutes=num(x.schedMinutes,SCH.minutes);
   const dd=String(x.schedDays==null?'':x.schedDays).split(/[ ,]+/).filter(a=>/^[0-6]$/.test(a)).map(Number);if(dd.length)SCH.days=dd;
   SCH.from=tm(x.schedFrom,SCH.from);SCH.to=tm(x.schedTo,SCH.to);
-  if(x.schedBreakFrom===''&&x.schedBreakTo===''){SCH.breakFrom='';SCH.breakTo=''}else{SCH.breakFrom=tm(x.schedBreakFrom,SCH.breakFrom);SCH.breakTo=tm(x.schedBreakTo,SCH.breakTo)}
+  if(x.schedBreakFrom===''||x.schedBreakTo===''){}else{SCH.breakFrom=tm(x.schedBreakFrom,SCH.breakFrom);SCH.breakTo=tm(x.schedBreakTo,SCH.breakTo)}
   if(x.schedNoBreak){SCH.breakFrom='';SCH.breakTo=''}
   SCH.ahead=Math.round(num(x.schedAhead,SCH.ahead));if(x.schedNotice!==undefined&&x.schedNotice!==''&&isFinite(parseFloat(x.schedNotice)))SCH.noticeHours=Math.max(0,parseFloat(x.schedNotice));
   const z=String(x.schedZones||'').split(/[\n,]+/).map(a=>a.trim()).filter(Boolean).filter(a=>{try{new Intl.DateTimeFormat('en',{timeZone:a});return true}catch(e){return false}});if(z.length)SCH.tzList=z};
