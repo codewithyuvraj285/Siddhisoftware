@@ -77,7 +77,12 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 #heroRunway .qtitle.bl{left:calc(25% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
 #heroRunway .qtitle.br{left:calc(75% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
 #heroRunway .hub{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(109,61,240,.35);opacity:0;z-index:4;box-shadow:0 8px 30px rgba(109,61,240,.25)}
-#heroRunway .hub .arc{position:absolute;inset:-9px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--pur);animation:hrSpin 5s linear infinite}
+#heroRunway .hub .hring{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);transform:rotate(-90deg);overflow:visible;pointer-events:none}
+#heroRunway .hub .hring circle{fill:none;stroke-width:3}
+#heroRunway .hub .ht{stroke:rgba(109,61,240,.2)}
+#heroRunway .hub .hp{stroke:#e5252a;stroke-linecap:round;stroke-dasharray:301.59;stroke-dashoffset:301.59;transition:stroke-dashoffset .18s linear,filter .4s ease}
+#heroRunway .hub.full .hp{filter:drop-shadow(0 0 5px rgba(229,37,42,.55))}
+@media(prefers-reduced-motion:reduce){#heroRunway .hub .hp{transition:none}}
 @keyframes hrSpin{to{transform:rotate(360deg)}}
 #heroRunway .hub .dot{position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 40px rgba(164,92,247,.3)}
 #heroRunway .hubmark{width:44px;height:auto;position:relative}
@@ -146,13 +151,6 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 
 /* ===== v71: loading % counter, hub turns purple at 100%, quadrant fill fixes ===== */
 /* % counter: starts at the bottom-left while the hero copy is on screen, glides under the centre hub while the 4-box board appears */
-#heroRunway .pct{position:absolute;left:0;top:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 16px 8px;border-radius:14px;background:#fff;border:1px solid rgba(109,61,240,.35);box-shadow:0 8px 26px rgba(109,61,240,.22);color:#6247ab;line-height:1;will-change:transform;transition:background .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
-#heroRunway .pct small{font:600 .56rem/1 var(--f);letter-spacing:.22em;text-transform:uppercase;opacity:.8}
-#heroRunway .pct b{font:700 1.35rem/1.1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#heroRunway .pct b i{font-style:normal;display:inline-block;min-width:1.65ch;text-align:right}
-#heroRunway .pct.full{background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#6531a8);border-color:rgba(255,255,255,.75);color:#fff;box-shadow:0 8px 30px rgba(98,71,171,.45)}
-html.intro:not(.go-copy) #heroRunway .pct{visibility:hidden}
-.go-copy #heroRunway .pct{animation:hrFadeOnly 1.2s ease}
 
 /* centre hub: white until 100%, then the same purple as the hero panel */
 #heroRunway .hub::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(120deg,#4a3290,#6247ab,#7b52c2,#6531a8);opacity:0;transition:opacity .5s ease}
@@ -168,39 +166,12 @@ html.intro:not(.go-copy) #heroRunway .pct{visibility:hidden}
 #heroRunway .qbtn.bl{left:0;bottom:0}
 #heroRunway .qbtn.br{right:0;bottom:0}
 @media(max-width:760px){
-  #heroRunway .pct{padding:6px 13px 7px;border-radius:12px}
-  #heroRunway .pct b{font-size:1.1rem}
 }
-@media(prefers-reduced-motion:reduce){#heroRunway .pct,#heroRunway .hub::before{transition:none}}
 
 /* ===== v74: loading % = plain Siddhi-yellow numbers (no box), shown only after the visitor scrolls ===== */
-#heroRunway .pct{padding:0;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:#f6a200!important;gap:3px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;text-shadow:0 2px 14px rgba(19,10,46,.35)}
-#heroRunway .pct.show{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
-#heroRunway .pct small{display:none}
-#heroRunway .pct b{font-size:1.7rem;color:#f6a200}
-#heroRunway .pct.full,#heroRunway .pct.full small,#heroRunway .pct.full b{color:#f6a200!important;background:none!important;border:0!important;box-shadow:none!important}
-.go-copy #heroRunway .pct{animation:none}
 /* quadrant fill must always reach the centre lines (a generic .tl rule used to cap it at 430px) */
 #heroRunway .qbtn,#heroRunway .tl{max-height:none;overflow:visible;padding:0;gap:0}
-@media(max-width:760px){#heroRunway .pct b{font-size:1.35rem}}
-@media(prefers-reduced-motion:reduce){#heroRunway .pct{transition:none}}
 
 /* ===== v75: loading % sits on the left side inside a circle; a red ring fills as the visitor scrolls and closes at 100% (section 2 fully shown). Hidden until the first scroll. ===== */
-#heroRunway .pct{width:76px;height:76px;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;gap:0;background:rgba(255,255,255,.96)!important;box-shadow:0 10px 28px rgba(19,10,46,.28)!important;border:0!important;text-shadow:none!important;color:#130a2e!important}
-#heroRunway .pct .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-#heroRunway .pct .ring circle{fill:none;stroke-width:4}
-#heroRunway .pct .rt{stroke:rgba(229,37,42,.16)}
-#heroRunway .pct .rp{stroke:#e5252a;stroke-linecap:round;stroke-dasharray:175.93;stroke-dashoffset:175.93;transition:stroke-dashoffset .18s linear}
-#heroRunway .pct b,#heroRunway .pct.full b{font:700 1.2rem/1 var(--f)!important;color:#130a2e!important;letter-spacing:-.02em;display:flex;align-items:baseline;justify-content:center;background:none!important}
-#heroRunway .pct b u{text-decoration:none;font-size:.62em;margin-left:1px;font-weight:600;opacity:.75}
-#heroRunway .pct b i{min-width:0;text-align:center}
-#heroRunway .pct.full{box-shadow:0 10px 28px rgba(19,10,46,.28),0 0 0 5px rgba(229,37,42,.14)!important}
-@media(max-width:760px){#heroRunway .pct{width:60px;height:60px}#heroRunway .pct b,#heroRunway .pct.full b{font-size:.98rem!important}#heroRunway .pct .ring circle{stroke-width:4.5}}
-@media(prefers-reduced-motion:reduce){#heroRunway .pct .rp{transition:none}}
 
 /* ===== v77: smaller circle; fades out after scrolling stops or 1.5 s after reaching 100% ===== */
-#heroRunway .pct{width:60px;height:60px;transition:opacity .4s ease,visibility 0s linear .4s}
-#heroRunway .pct.show{transition:opacity .35s ease,visibility 0s}
-#heroRunway .pct b,#heroRunway .pct.full b{font-size:.98rem!important}
-#heroRunway .pct .ring circle{stroke-width:4.5}
-@media(max-width:760px){#heroRunway .pct{width:48px;height:48px}#heroRunway .pct b,#heroRunway .pct.full b{font-size:.8rem!important}#heroRunway .pct .ring circle{stroke-width:5}}

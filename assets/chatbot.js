@@ -46,7 +46,7 @@ function flush(extra){if(!API||!S.msgs.some(m=>m.role==='customer')||(!queue.len
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const root=el('div','skc-root');
 root.innerHTML=`<button class="skc-btn" id="skb" aria-label="Chat"><img src="assets/logo.png" alt="" width="44" height="38"><span class="skc-dot" id="skd" aria-hidden="true"></span></button>
-<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><span class="skc-logo"><img id="ski2" src="assets/logo.png" alt="Siddhi Softwares" width="40" height="35"></span><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
+<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><span class="skc-logo"><img id="ski2" src="assets/logo.png" alt="Siddhi Softwares" width="40" height="35"></span><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skr" class="skc-rs" type="button" aria-label="Restart chat" title="Restart chat"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Restart</span></button><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
 document.body.append(root);
 const $=id=>document.getElementById(id),log=$('skl'),qr=$('skq'),inp=$('ski');
 function refresh(){
@@ -59,6 +59,7 @@ function refresh(){
  $('sknm').textContent=T('name','Siddhi Assistant');
  $('sksb').textContent=T('subtitle','Ask about services, pricing or support');
  $('skx').setAttribute('aria-label',T('close','Close chat'));
+ $('skr').querySelector('span').textContent=T('restart','Restart');$('skr').setAttribute('aria-label',T('restartLabel','Restart chat'));
  $('ski').placeholder=T('placeholder','Type your message');
  $('sks').textContent=T('send','Send');
  $('skn').textContent=API?T('note','Your messages are saved so our team can follow up.'):T('noteDemo','Demo mode: messages are not saved or sent.');
@@ -67,23 +68,24 @@ function refresh(){
 window.addEventListener('sitedata',refresh);
 refresh();
 
-/* A conversation is temporary: every new page load starts a fresh chat. */
+/* The conversation is kept (localStorage) across refresh, close and reopen until the visitor
+   finishes it by sending their details to the team, or taps Restart. After that the chat is clean again. */
 function resetChat(){
  if(typingTimer){clearTimeout(typingTimer);typingTimer=null}
  busy=false;queue=[];
- S.msgs=[];S.step='';S.lead={};S.sid=uid();
+ S.msgs=[];S.step='';S.lead={};S.q=[];S.pending=null;S.done=false;S.sid=uid();
  if(log)log.replaceChildren();if(qr)qr.replaceChildren();if(inp)inp.value='';
  save();
 }
-resetChat();
+if(S.done)resetChat();
 
 const bubble=(r,t)=>{const b=el('div','skc-m '+r,t);log.append(b);log.scrollTop=log.scrollHeight;return b};
 /* options: plain text = reply button, {t,href} = link button */
 const quick=a=>{qr.replaceChildren(...a.map(o=>{const t=o.t||o,b=el('button',o.href?'lnk':null,o.href?t+' ↗':t);b.type='button';b.style.setProperty('--d',(a.indexOf(o)*60)+'ms');b.onclick=()=>o.href?window.open(o.href,'_blank','noopener'):user(t);return b}));log.scrollTop=log.scrollHeight};
-function say(t,q){S.msgs.push({role:'bot',text:t});queue.push({role:'bot',text:t});bubble('bot',t);if(q)quick(q);else qr.replaceChildren();save();flush()}
+function say(t,q){S.pending=null;S.q=q||[];S.msgs.push({role:'bot',text:t});queue.push({role:'bot',text:t});bubble('bot',t);if(q)quick(q);else qr.replaceChildren();save();flush()}
 /* "thinking" animation: bouncing dots + a changing caption, then the answer */
 const THINK=['Thinking…','Checking our services…','Preparing your options…'];
-const later=(t,q)=>{busy=true;qr.replaceChildren();const d=el('div','skc-m bot typing');d.innerHTML='<span class="dots"><i></i><i></i><i></i></span><small></small>';const cap=d.querySelector('small');let n=0;cap.textContent=THINK[0];
+const later=(t,q)=>{busy=true;S.pending={t,q:q||null};save();qr.replaceChildren();const d=el('div','skc-m bot typing');d.innerHTML='<span class="dots"><i></i><i></i><i></i></span><small></small>';const cap=d.querySelector('small');let n=0;cap.textContent=THINK[0];
  const iv=setInterval(()=>{n=(n+1)%THINK.length;cap.textContent=THINK[n]},620);log.append(d);log.scrollTop=log.scrollHeight;
  typingTimer=setTimeout(()=>{typingTimer=null;clearInterval(iv);d.remove();busy=false;say(t,q)},650+Math.min(String(t).length*5,650))};
 
@@ -135,7 +137,7 @@ function ask(step,msg,q){S.step=step;prog();later(msg,q)}
 async function send(){const L=S.lead;let ok=true;
  const msg=[L.kind==='callback'?'Call back request via chatbot.':'Project enquiry via chatbot.',L.who&&'Business: '+L.who,L.need&&'Needs: '+L.need,L.stage&&'Stage: '+L.stage,L.budget&&'Budget: '+L.budget,L.time&&'Timeline: '+L.time,L.reco&&'Suggested: '+L.reco,L.how&&'Prefers: '+L.how,L.email&&'Email: '+L.email,'Page: '+location.pathname.split('/').pop()].filter(Boolean).join('\n');
  if(API){try{const r=await fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),budget:L.budget||'',message:msg})});ok=r.ok}catch(e){ok=false}}
- S.step='';prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
+ S.step='';S.done=ok||!API;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
  if(!API)return later(T('demo','Demo mode: nothing was sent. Once the backend is connected, your details will reach our team.'),menu());
  const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.'),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
 function step(t){const L=S.lead;
@@ -188,8 +190,10 @@ function user(t){t=t.trim();if(!t||busy)return;S.msgs.push({role:'customer',text
  later(T('fallback','I could not find that on our website. Would you like our team to call you back?'),['Talk to our team','Plan my project','Our services'])}
 function open(){const p=$('skp');p.hidden=false;$('skb').hidden=true;$('skd').hidden=true;
  if(!S.msgs.length){const g=TX('greeting','Namaste! I am the {name}. Tell me what you are looking for and I will guide you. Just tap an option below.');S.msgs.push({role:'bot',text:g});queue.push({role:'bot',text:g});save()}
- log.replaceChildren();S.msgs.forEach(m=>bubble(m.role,m.text));if(S.msgs.length<2)quick(menu());inp.focus()}
-function close(){const p=$('skp');p.hidden=true;$('skb').hidden=false;$('skd').hidden=false;resetChat();prog();$('skb').focus()}
-$('skb').onclick=open;$('skx').onclick=close;$('skf').onsubmit=e=>{e.preventDefault();user(inp.value)};
+ log.replaceChildren();S.msgs.forEach(m=>bubble(m.role,m.text));prog();
+ if(S.pending&&!typingTimer){const p=S.pending;S.pending=null;later(p.t,p.q||undefined)}else if(S.msgs.length<2)quick(menu());else if(S.q&&S.q.length)quick(S.q);inp.focus()}
+function close(){const p=$('skp');p.hidden=true;$('skb').hidden=false;$('skd').hidden=false;if(S.done){resetChat();prog()}$('skb').focus()}
+function restart(){resetChat();prog();open()}
+$('skb').onclick=open;$('skx').onclick=close;$('skr').onclick=restart;$('skf').onsubmit=e=>{e.preventDefault();user(inp.value)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('skp').hidden)close()});
 })();

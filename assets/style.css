@@ -1194,3 +1194,7 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 .skc-m.bot.typing::before{display:block}
 @media(max-width:560px){.skc-dot{width:7px;height:7px;border-width:1.5px}}
 @media(prefers-reduced-motion:reduce){.skc-dot::after{animation:none}}
+
+/* v78: chat restart button */
+.skc header .skc-rs{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 inherit;font-family:inherit;padding:7px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;white-space:nowrap}
+.skc header .skc-rs:hover{background:rgba(255,255,255,.12);border-color:#fff}
