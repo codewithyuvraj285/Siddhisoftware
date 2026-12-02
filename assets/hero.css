@@ -117,3 +117,29 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 /* reset site-wide .t button style inside the hero (quadrant titles) */
 #heroRunway .qtitle .t{height:auto;border:0;border-radius:0;background:transparent;width:auto;cursor:inherit;font-size:clamp(1.3rem,3.2vw,2.8rem);font-weight:600;line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
 #heroRunway .qtitle .m{display:block}
+
+/* small phones / short screens (e.g. 320x640, 360x640): make the first screen fit without overlaps */
+@media(max-width:760px) and (max-height:760px){
+  #heroRunway .sig{padding-bottom:118px;gap:8px}
+  #heroRunway .logoTravel{width:clamp(104px,32vw,140px);gap:6px}
+  #heroRunway .eyebrow{margin-bottom:10px}
+  #heroRunway .copy h1{font-size:clamp(1.8rem,9.5vw,2.5rem)}
+  #heroRunway .lede{font-size:.86rem;line-height:1.5;margin-top:10px}
+  #heroRunway .scroll-cue{display:none}
+  #heroRunway .ticker{bottom:34px;height:52px}
+}
+
+/* Stable heading: the rotating word can never change the height/width of the text block, so the Siddhi logo stays exactly in place.
+   "We build" + word always sit on one line on desktop (two fixed lines on phones); the font is a little smaller so the longest word fits. */
+#heroRunway .copy{width:min(720px,100%);flex:0 1 auto}
+#heroRunway .copy h1.rot{font-size:clamp(1.7rem,2.9vw,2.7rem);flex-wrap:nowrap;white-space:nowrap;line-height:1.15;min-height:1.15em;align-items:baseline}
+#heroRunway .copy h1.rot b{white-space:nowrap}
+@media(max-width:900px){
+  #heroRunway .copy{width:100%}
+  #heroRunway .copy h1.rot{flex-direction:column;align-items:center;gap:.05em;font-size:clamp(1.9rem,8.5vw,2.8rem);min-height:2.4em}
+  #heroRunway .copy h1.rot b{font-size:clamp(1.55rem,7.2vw,2.4rem)}
+}
+@media(max-width:760px) and (max-height:760px){
+  #heroRunway .copy h1.rot{font-size:clamp(1.5rem,7.5vw,2.1rem)}
+  #heroRunway .copy h1.rot b{font-size:clamp(1.35rem,6.6vw,1.9rem)}
+}
