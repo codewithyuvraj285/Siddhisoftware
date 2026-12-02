@@ -53,7 +53,10 @@ function drawThreads(t){
 
 /* hero: scroll choreography */
 const copy=$('#heroCopy'),tick=$('#heroTicker'),cue=$('#scrollCue'),logoT=$('#logoTravel'),board=$('#boardLayer'),wash=$('#wash'),cross={n:$('#cN'),s:$('#cS'),w:$('#cW'),e:$('#cE')},hub=$('#hub'),texs=$$('.tex'),qts=$$('.qtitle');
-const pctEl=$('#hrPct'),pctN=$('#hrPctN'),pctL=$('#hrPctL'),pctR=$('#hrPctR'),RC=2*Math.PI*28;let lastPct=-1,pctW=0,pctH=0;
+const pctEl=$('#hrPct'),pctN=$('#hrPctN'),pctL=$('#hrPctL'),pctR=$('#hrPctR'),RC=2*Math.PI*28;let lastPct=-1,pctW=0,pctH=0,pctWoke=false,pctSup=false,pctWasFull=false,pctIdleT=0,pctHoldT=0,pctLastScroll=0;
+/* the circle shows only WHILE the visitor scrolls (hides ~1s after scrolling stops); at 100% it stays a moment, then hides until the next scroll */
+const pctApply=()=>{pctEl.classList.toggle('show',scrollY>60&&heroP>.03&&pctWoke&&!pctSup)};
+addEventListener('scroll',()=>{const n=performance.now();if(pctSup){if(n-pctLastScroll<400){pctLastScroll=n;return}pctSup=false}pctLastScroll=n;pctWoke=true;clearTimeout(pctIdleT);pctIdleT=setTimeout(()=>{pctWoke=false;pctApply()},pctWasFull?1400:900);pctApply()},{passive:true});
 const tri=$('.lt-tri'),word=$('.lt-word'),intro={t0:0,done:RM||scrollY>60,tri:null};
 function startIntro(){
  if(intro.done){root.classList.add('go-hdr','go-copy');return}
@@ -93,8 +96,8 @@ function hero(){
  texs.forEach((t,i)=>{const v=sm(.58+i*.03,.78+i*.03,p);t.style.opacity=v*.9;t.style.transform='translateY('+(1-v)*18+'px)'});
  /* loading %: 0 at the top of the hero, 100 when the scroll animation is complete; boxes react to the pointer only at 100% */
  const pct=Math.round(clamp(p/.985)*100),live=pct>=100;
- pctEl.classList.toggle('show',scrollY>60&&p>.03);
- if(pct!==lastPct){lastPct=pct;pctN.textContent=pct;if(pctR){pctR.style.strokeDasharray=RC.toFixed(2);pctR.style.strokeDashoffset=(RC*(1-pct/100)).toFixed(2)}pctEl.setAttribute('aria-valuenow',pct);pctL.textContent=live?'Loaded':'Loading';pctEl.classList.toggle('full',live);hub.classList.toggle('full',live)}
+ pctApply();
+ if(pct!==lastPct){lastPct=pct;pctN.textContent=pct;if(pctR){pctR.style.strokeDasharray=RC.toFixed(2);pctR.style.strokeDashoffset=(RC*(1-pct/100)).toFixed(2)}pctEl.setAttribute('aria-valuenow',pct);pctL.textContent=live?'Loaded':'Loading';pctEl.classList.toggle('full',live);hub.classList.toggle('full',live);if(live&&!pctWasFull){pctWasFull=true;pctWoke=true;pctSup=false;clearTimeout(pctHoldT);clearTimeout(pctIdleT);pctIdleT=setTimeout(()=>{pctWoke=false;pctApply()},1500);pctHoldT=setTimeout(()=>{pctSup=true;pctApply()},1500)}else if(!live&&pctWasFull){pctWasFull=false;clearTimeout(pctHoldT);pctSup=false}pctApply()}
  pctW=pctEl.offsetWidth;pctH=pctEl.offsetHeight;
  {const g=0,hh=hub.offsetHeight/2,pad=SMALL()?14:26,x0=pad+pctW/2,y0=h-pad-pctH,x1=w/2,y1=h/2+hh+22;
   pctEl.style.transform='translate('+(lerp(x0,x1,g)-pctW/2).toFixed(1)+'px,'+lerp(y0,y1,g).toFixed(1)+'px)'}
