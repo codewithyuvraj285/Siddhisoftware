@@ -77,7 +77,8 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 #heroRunway .qtitle.bl{left:calc(25% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
 #heroRunway .qtitle.br{left:calc(75% - clamp(60px,8.5vw,115px));top:calc(75% - 60px)}
 #heroRunway .hub{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(109,61,240,.35);opacity:0;z-index:4;box-shadow:0 8px 30px rgba(109,61,240,.25)}
-#heroRunway .hub .hring{position:absolute;left:-9px;top:-9px;max-width:none;max-height:none;width:calc(100% + 18px);height:calc(100% + 18px);margin:0;transform:rotate(-90deg);overflow:visible;pointer-events:none}
+#heroRunway .hub .hring{position:absolute!important;left:50%!important;top:50%!important;width:102px!important;height:102px!important;max-width:none!important;max-height:none!important;min-width:0!important;margin:-51px 0 0 -51px!important;padding:0!important;display:block!important;transform:rotate(-90deg);transform-origin:50% 50%;overflow:visible;pointer-events:none}
+@media(max-width:760px){#heroRunway .hub .hring{width:78px!important;height:78px!important;margin:-39px 0 0 -39px!important}}
 #heroRunway .hub .hring circle{fill:none;stroke-width:3}
 #heroRunway .hub .ht{stroke:rgba(109,61,240,.2)}
 #heroRunway .hub .hp{stroke:#e5252a;stroke-linecap:round;stroke-dasharray:301.59;stroke-dashoffset:301.59;transition:stroke-dashoffset .18s linear,filter .4s ease}
