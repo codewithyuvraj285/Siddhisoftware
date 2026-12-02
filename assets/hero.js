@@ -53,7 +53,7 @@ function drawThreads(t){
 
 /* hero: scroll choreography */
 const copy=$('#heroCopy'),tick=$('#heroTicker'),cue=$('#scrollCue'),logoT=$('#logoTravel'),board=$('#boardLayer'),wash=$('#wash'),cross={n:$('#cN'),s:$('#cS'),w:$('#cW'),e:$('#cE')},hub=$('#hub'),texs=$$('.tex'),qts=$$('.qtitle');
-const pctEl=$('#hrPct'),pctN=$('#hrPctN'),pctL=$('#hrPctL');let lastPct=-1,pctW=0,pctH=0;
+const pctEl=$('#hrPct'),pctN=$('#hrPctN'),pctL=$('#hrPctL'),pctR=$('#hrPctR'),RC=2*Math.PI*28;let lastPct=-1,pctW=0,pctH=0;
 const tri=$('.lt-tri'),word=$('.lt-word'),intro={t0:0,done:RM||scrollY>60,tri:null};
 function startIntro(){
  if(intro.done){root.classList.add('go-hdr','go-copy');return}
@@ -93,10 +93,10 @@ function hero(){
  texs.forEach((t,i)=>{const v=sm(.58+i*.03,.78+i*.03,p);t.style.opacity=v*.9;t.style.transform='translateY('+(1-v)*18+'px)'});
  /* loading %: 0 at the top of the hero, 100 when the scroll animation is complete; boxes react to the pointer only at 100% */
  const pct=Math.round(clamp(p/.985)*100),live=pct>=100;
- pctEl.classList.toggle('show',scrollY>40);
- if(pct!==lastPct){lastPct=pct;pctN.textContent=pct;pctEl.setAttribute('aria-valuenow',pct);pctL.textContent=live?'Loaded':'Loading';pctEl.classList.toggle('full',live);hub.classList.toggle('full',live)}
+ pctEl.classList.toggle('show',scrollY>60&&p>.03);
+ if(pct!==lastPct){lastPct=pct;pctN.textContent=pct;if(pctR){pctR.style.strokeDasharray=RC.toFixed(2);pctR.style.strokeDashoffset=(RC*(1-pct/100)).toFixed(2)}pctEl.setAttribute('aria-valuenow',pct);pctL.textContent=live?'Loaded':'Loading';pctEl.classList.toggle('full',live);hub.classList.toggle('full',live)}
  pctW=pctEl.offsetWidth;pctH=pctEl.offsetHeight;
- {const g=sm(.26,.5,p),hh=hub.offsetHeight/2,pad=SMALL()?14:26,x0=pad+pctW/2,y0=h-pad-pctH,x1=w/2,y1=h/2+hh+22;
+ {const g=0,hh=hub.offsetHeight/2,pad=SMALL()?14:26,x0=pad+pctW/2,y0=h-pad-pctH,x1=w/2,y1=h/2+hh+22;
   pctEl.style.transform='translate('+(lerp(x0,x1,g)-pctW/2).toFixed(1)+'px,'+lerp(y0,y1,g).toFixed(1)+'px)'}
  board.classList.toggle('live',live);$$('.qbtn',board).forEach(b=>b.tabIndex=live?0:-1);
  if(p>.6)$$('.board [data-count]').forEach(countTo);

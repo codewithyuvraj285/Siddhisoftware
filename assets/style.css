@@ -1181,7 +1181,7 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 
 /* ===== v72: chatbot red notification dot + logo in panel ===== */
 .skc-btn{overflow:visible}
-.skc-dot{position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#ef2b2b;border:2px solid #fff;box-shadow:0 2px 6px rgba(239,43,43,.55);pointer-events:none}
+.skc-dot{position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:#ef2b2b;border:2px solid #fff;box-shadow:0 2px 6px rgba(239,43,43,.55);pointer-events:none}
 .skc-dot::after{content:"";position:absolute;inset:-2.5px;border-radius:50%;background:#ef2b2b;opacity:.6;animation:skping 1.8s ease-out infinite;z-index:-1}
 .skc-dot[hidden]{display:none}
 @keyframes skping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.3);opacity:0}}
@@ -1192,5 +1192,5 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 .skc-m.bot{position:relative;margin-left:38px;max-width:calc(84% - 38px)}
 .skc-m.bot::before{content:"";position:absolute;left:-38px;bottom:0;width:30px;height:30px;border-radius:50%;background:#fff var(--skicon,url(logo.png)) center/72% no-repeat;border:1.5px solid var(--amb)}
 .skc-m.bot.typing::before{display:block}
-@media(max-width:560px){.skc-dot{width:9px;height:9px;border-width:1.5px}}
+@media(max-width:560px){.skc-dot{width:7px;height:7px;border-width:1.5px}}
 @media(prefers-reduced-motion:reduce){.skc-dot::after{animation:none}}
