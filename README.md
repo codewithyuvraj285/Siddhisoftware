@@ -92,3 +92,8 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - `backend/content-v75.js` writes text in the same format as the IT Consultancy page (lead line, chips, 4 cards, "How we work" steps) for the 4 Products (Transport Industry, Power Sector, Educational Sector, Hotel Booking Engines), the Energy And Power and Healthcare And Clinics industries, the 5 job pages, the Bilaspur location page and the Privacy Policy (stays unpublished).
 - It runs once (flag `content75` in db.json); later Admin edits are kept. Old long text of replaced pages is saved in `backend/data/body-backup-v75.json`.
 - `assets/demo-data.js` was regenerated so the no-backend demo shows the same text.
+
+## v76: medium-length text for Services, Industries and Insights
+- `backend/content-v76.js` adds sections (nothing is removed) to 7 thin Services (IoT, Offline, Hosting, Cloud, Bulk SMS, SaaS, Offshore), all 7 Industries ("Who we work with" + "Problems we solve" + a link to the matching product) and 37 short Insights (2 extra sections + a "Read next" link; the 12 short `-guide` posts get 1).
+- Runs once (flag `content76` in db.json); later Admin edits are kept. `assets/demo-data.js` was regenerated.
+- Hosting, Cloud and Bulk SMS services are still unpublished (Admin > Services > Published) - their text is ready.
