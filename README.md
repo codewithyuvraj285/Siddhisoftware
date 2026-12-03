@@ -87,3 +87,8 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - Fixed: long page titles (for example "IOT APPLICATION DEVELOPMENTS") no longer break in the middle of a word on service/product/solution pages; hero title size scales with the screen.
 - Tested in a real browser (Chromium) at 375 / 768 / 1440 px: all list and detail pages, contact form, chatbot, Schedule a Demo booking, header dropdowns, hero picker, mobile menu, Admin login and every Admin tab. No JS errors, no broken images, no sideways scrolling.
 - Cache version is `?v=62`.
+
+## v75: text content for Products and empty pages
+- `backend/content-v75.js` writes text in the same format as the IT Consultancy page (lead line, chips, 4 cards, "How we work" steps) for the 4 Products (Transport Industry, Power Sector, Educational Sector, Hotel Booking Engines), the Energy And Power and Healthcare And Clinics industries, the 5 job pages, the Bilaspur location page and the Privacy Policy (stays unpublished).
+- It runs once (flag `content75` in db.json); later Admin edits are kept. Old long text of replaced pages is saved in `backend/data/body-backup-v75.json`.
+- `assets/demo-data.js` was regenerated so the no-backend demo shows the same text.
