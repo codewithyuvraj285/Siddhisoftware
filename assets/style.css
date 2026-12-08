@@ -1198,3 +1198,17 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 /* v78: chat restart button */
 .skc header .skc-rs{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 inherit;font-family:inherit;padding:7px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;white-space:nowrap}
 .skc header .skc-rs:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+/* in-page video (v84) */
+.lp-vidsec .lp-hd{margin-bottom:22px}
+.lp-vbox{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1a0636,#3b0f6b);box-shadow:0 24px 60px rgba(37,8,63,.28);cursor:pointer}
+.lp-vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s;opacity:.92}.lp-vbox:hover img{transform:scale(1.03)}
+.lp-vbox::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,40,.05),rgba(20,6,40,.45));pointer-events:none}
+.lp-vbox iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;z-index:2}
+.lp-vplay{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:#fff;color:#c4161c;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(255,255,255,.28);z-index:3;transition:transform .25s,box-shadow .25s}
+.lp-vbox:hover .lp-vplay{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 16px rgba(255,255,255,.2)}
+.lp-vplay span{display:grid;place-items:center;margin-left:4px}
+.lp-vnote{position:absolute;z-index:4;left:12px;right:12px;bottom:12px;margin:0;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.75);color:#fff;font-size:14px;text-align:center}
+@media(max-width:600px){.lp-vplay{width:64px;height:64px}.lp-vbox{border-radius:12px}}
+
+.lp-vlive{cursor:default}.lp-vlive::after{display:none}
