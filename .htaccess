@@ -1,0 +1,19 @@
+# Faster loading on Apache / cPanel hosting (ignored by other servers). Upload together with the site files.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+<IfModule mod_headers.c>
+  # CSS/JS files carry ?v=NN in the page, so a new version is fetched automatically
+  <FilesMatch "\.(jpg|png|webp|svg|mp4)$">Header set Cache-Control "public, max-age=2592000"</FilesMatch>
+</IfModule>

@@ -97,3 +97,23 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - `backend/content-v76.js` adds sections (nothing is removed) to 7 thin Services (IoT, Offline, Hosting, Cloud, Bulk SMS, SaaS, Offshore), all 7 Industries ("Who we work with" + "Problems we solve" + a link to the matching product) and 37 short Insights (2 extra sections + a "Read next" link; the 12 short `-guide` posts get 1).
 - Runs once (flag `content76` in db.json); later Admin edits are kept. `assets/demo-data.js` was regenerated.
 - Hosting, Cloud and Bulk SMS services are still unpublished (Admin > Services > Published) - their text is ready.
+
+## v94: "See iTrans at work" on the transport pages
+- Transport Industry product and the iTrans solution page now show: Freight Payment Voucher screenshot + text, Daily Dispatch & Chalan Entry screenshot + text, and a dashboard with graphs (trips, load mix, top routes, freight billed vs paid) with text beside it, then a 4-step "weighbridge to payment" list.
+- Code: `backend/content-v77.js` (runs once, flag `content77`; edit the text in Admin afterwards). Screenshots: `assets/img/transport/`. Styles: `.tx-*` at the end of style.css. Dashboard figures are sample data (labelled on the page).
+- Cache version is `?v=94`.
+
+## v95: pictures on Service and Solution cards
+- iTrans "Services included in iTrans": Freight management (voucher screen), Customised design (dispatch entry screen), Multi-user and multi-branch and Customer support (dashboard-style graphics).
+- Every other card grid on Service and Solution pages has a small dashboard graphic on top of each card. Code: `backend/content-v78.js` (runs once, flag `content78`); styles `.tx-thumb` at the end of style.css. Cache version is `?v=95`.
+
+## v96: Schedule a Demo page
+- Left panel (date step) now has written content: what happens in the demo, who should join, what to keep ready, and a free/no-obligation note. All lines are labels (`schedAboutH, schedA1-3, schedWhoH, schedWho, schedReadyH, schedR1-2, schedFree`) so they can be changed from Admin > Settings > Website labels; defaults are in `assets/schedule.js`. Cache version is `?v=96`.
+
+## v98: lighter and faster
+- Removed unused files: 2 hero wave images, 6 old industry photos (`p/ind-*.jpg`, replaced by `ind2-*`), `sol2-booking.jpg`. Pointers in `backend/images-v50.js` / `industries-v51.js` now use `ind2-*`.
+- All photos recompressed (same file names, max 1400 px wide, YouTube thumbnails 960 px). About 4 MB smaller.
+- Google Fonts request trimmed to the fonts the site really uses (Caladea 700, DM Sans, Noto Sans Devanagari, Plus Jakarta Sans). Fonts chosen in Admin > Fonts still load on demand.
+- `content-v77/78.js` load only on `detail.html`.
+- Both servers send gzip (backend `/api/public` about 500 KB -> about 90 KB, 5 s memo); frontend preview server caches images for a week. `.htaccess` added for Apache/cPanel hosting (gzip + browser cache). On nginx enable `gzip on;` and `expires 30d;` for images.
+- Cache version is `?v=98`.
