@@ -1212,3 +1212,14 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 @media(max-width:600px){.lp-vplay{width:64px;height:64px}.lp-vbox{border-radius:12px}}
 
 .lp-vlive{cursor:default}.lp-vlive::after{display:none}
+/* video thumbnail in the Watch Demo band (v91) */
+.lp-thumb{position:relative;z-index:1;flex:0 0 clamp(220px,32%,380px);aspect-ratio:16/9;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#1a0636;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s}
+.lp-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.lp-thumb:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+@media(max-width:900px){.lp-thumb{order:1;flex:0 0 min(100%,420px)}}
+
+/* thumbnail on the laptop screen (v93) */
+.lp-sthumb{position:absolute;inset:0;z-index:2;padding:0;border:0;background:#1a0636;cursor:pointer;overflow:hidden}
+.lp-sthumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.lp-sthumb:hover img{transform:scale(1.03)}
+.lp-sthumb~.lp-play{display:none}
