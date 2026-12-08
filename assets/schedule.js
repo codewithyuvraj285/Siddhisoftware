@@ -54,6 +54,7 @@ const warn=()=>st.apiDown?'<p class="swarn" role="alert" style="background:var(-
 const byKey=()=>{const o={};for(const ts of all){const k=fKey(new Date(ts),tz);(o[k]=o[k]||[]).push(ts)}return o};
 const root=()=>document.getElementById('sch');
 const left=extra=>`<div class="sl"><p class="sbn">${esc((window.SITE_DB&&window.SITE_DB.settings&&window.SITE_DB.settings.brand)||'Siddhi Softwares')}</p><h1>${esc(SCH.title)}</h1><p class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${SCH.minutes} min</p><p class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>${esc(T('schedWeb','Web conferencing details provided upon confirmation.'))}</p>${extra||''}</div>`;
+const about=()=>{const L=(k,d)=>`<li>${esc(T(k,d))}</li>`;return`<div class="sab"><h3>${esc(T('schedAboutH','What happens in the demo'))}</h3><ul>${L('schedA1','A live walk-through of the software, using your own business flow as the example.')}${L('schedA2','Your questions answered by the team that builds and supports it.')}${L('schedA3','A clear idea of scope, timeline and price before you decide anything.')}</ul><h3>${esc(T('schedWhoH','Who should join'))}</h3><p>${esc(T('schedWho','The owner or manager, and the person who will use the software every day, such as accounts, dispatch or the IT head.'))}</p><h3>${esc(T('schedReadyH','Good to have ready'))}</h3><ul>${L('schedR1','A short list of how you work today and what slows you down.')}${L('schedR2','The number of users and branches you expect.')}</ul><p class="sfree">${esc(T('schedFree','Free and without obligation. We confirm your slot by email and reply within one working day.'))}</p></div>`};
 const tzSel=()=>`<div class="stz"><b>${esc(T('schedTz','Time zone'))}</b><label class="tzl"><span aria-hidden="true">🌐</span><select id="tz" aria-label="${esc(T('schedTz','Time zone'))}">${zones().map(z=>`<option value="${esc(z)}"${z===tz?' selected':''}>${esc(zname(z))} (${esc(fTime(new Date(),z))})</option>`).join('')}</select></label></div>`;
 
 function cal(){
@@ -71,7 +72,7 @@ function times(){
 }
 function step1(){
   const r=root();r.className='sch'+(st.key?' wide':'');
-  r.innerHTML=left()+`<div class="sr">${warn()}<h2>${esc(T('schedSelect','Select a Date & Time'))}</h2><div class="sx"><div class="sc1">${cal()}</div>${st.key?times():''}</div></div>`;
+  r.innerHTML=left(about())+`<div class="sr">${warn()}<h2>${esc(T('schedSelect','Select a Date & Time'))}</h2><div class="sx"><div class="sc1">${cal()}</div>${st.key?times():''}</div></div>`;
   r.querySelectorAll('.d.ok').forEach(b=>b.onclick=()=>{st.key=b.dataset.k;st.slot=null;step1()});
   r.querySelectorAll('.t').forEach(b=>b.onclick=()=>{st.slot=+b.dataset.t;step1()});
   const nx=r.querySelector('#nxt');if(nx)nx.onclick=()=>{st.step=2;step2()};
