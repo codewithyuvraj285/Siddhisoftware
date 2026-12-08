@@ -222,7 +222,7 @@ function ytPlay(box){const id=box.dataset.yt,v=document.createElement('video');v
 function wireYt(){document.querySelectorAll('.lp-vbox').forEach(b=>b.addEventListener('click',()=>{if(b.querySelector('iframe,video'))return;ytPlay(b)}))}
 function lpVideoHtml(src,poster,title){
  const yt=/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/.exec(src||'');
- if(yt)return`<video src="assets/videos/${yt[1]}.mp4" controls autoplay playsinline onerror="this.outerHTML=ytIframe('${yt[1]}','${esc(title).replace(/'/g,'')}')"></video>`;
+ if(yt)return location.protocol==='file:'?`<video data-yt="${yt[1]}" data-t="${esc(title)}" src="assets/videos/${yt[1]}.mp4" controls autoplay playsinline></video>`:ytIframe(yt[1],title);
  if(src)return`<video src="${esc(src)}" ${poster?`poster="${esc(poster)}"`:''} controls autoplay playsinline></video>`;
  return`<div class="lp-soon">${poster?`<img src="${esc(poster)}" alt="">`:''}<div><span class="lp-pb big">${lpPlay(30)}</span><h3>${TV('lpSoon','Video coming soon')}</h3><p>${TV('lpSoonSub','We are preparing a short walkthrough. Meanwhile, see it live with our team.')}</p><a class="btn" href="schedule.html">${TV('lpDemo','Schedule a Demo')}</a></div></div>`}
 function wireLanding(){
@@ -235,7 +235,7 @@ function wireLanding(){
  const close=()=>{if(!modal)return;modal.remove();modal=null;document.body.style.overflow='';if(last)try{last.focus()}catch(e){}};
  const open=b=>{last=b;close();last=b;modal=document.createElement('div');modal.className='lp-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label',root.dataset.title||'Video');
   modal.innerHTML=`<div class="lp-mbox"><button type="button" class="lp-x" aria-label="Close">\u00d7</button><div class="lp-mv">${lpVideoHtml(root.dataset.video,root.dataset.poster,root.dataset.title)}</div></div>`;
-  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.lp-x'))close()});document.body.append(modal);document.body.style.overflow='hidden';const x=modal.querySelector('.lp-x');if(x)x.focus()};
+  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.lp-x'))close()});document.body.append(modal);document.body.style.overflow='hidden';{const lv=modal.querySelector('video[data-yt]');if(lv)lv.addEventListener('error',()=>{lv.parentNode.innerHTML='<div class="lp-soon"><div><h3>Video file missing</h3><p>Add assets/videos/'+lv.dataset.yt+'.mp4, or open the site from its https address.</p></div></div>'},{once:true})}const x=modal.querySelector('.lp-x');if(x)x.focus()};
  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>open(b)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
 /* ===== end v36 ===== */
