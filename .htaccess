@@ -17,3 +17,15 @@
   # CSS/JS files carry ?v=NN in the page, so a new version is fetched automatically
   <FilesMatch "\.(jpg|png|webp|svg|mp4)$">Header set Cache-Control "public, max-age=2592000"</FilesMatch>
 </IfModule>
+
+# Lead proxy (cPanel/PHP): /api/lead -> api/lead.php. Keeps the Task Tracker key off the browser.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/lead/?$ api/lead.php [L]
+</IfModule>
+<FilesMatch "^(config\.php|config\.sample\.php|_core\.js|\.env.*)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.php$">Header set Cache-Control "no-store"</FilesMatch>
+</IfModule>

@@ -1,11 +1,8 @@
-/* Backend address (admin panel + API). Used for live content, demo bookings, chatbot and contact forms.
-
-   >>> The ONLY line you need to change when the production API is ready is API_BASE below. <<<
-   For now it points to the local backend:  cd backend && node server.js   (http://localhost:3000)
-   When the new production API is ready, replace it with that address, e.g. 'https://your-new-api.example.com'.
-   Use https:// if the website itself is https://. If the backend is not reachable, demo content is shown
-   and bookings / enquiries are NOT saved. */
+/* Site settings.
+   API_BASE : old backend address. Leave EMPTY: the site now runs without a backend (content from assets/demo-data.js).
+   LEAD_URL : where contact form, chatbot and demo bookings are sent. It is a small server-side proxy (api/lead)
+              that adds the Task Tracker API key, so the key is never visible in the browser.
+              Set it to '' to switch sending off (demo mode). */
 (function(){
-  var API_BASE='http://localhost:3000';
-  window.SITE_CONFIG={API_BASE:API_BASE};
+  window.SITE_CONFIG={API_BASE:'',LEAD_URL:'/api/lead'};
 })();

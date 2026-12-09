@@ -117,3 +117,17 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - `content-v77/78.js` load only on `detail.html`.
 - Both servers send gzip (backend `/api/public` about 500 KB -> about 90 KB, 5 s memo); frontend preview server caches images for a week. `.htaccess` added for Apache/cPanel hosting (gzip + browser cache). On nginx enable `gzip on;` and `expires 30d;` for images.
 - Cache version is `?v=98`.
+
+## v99: no backend needed, leads go straight to Task Tracker
+- The old Node backend is not used any more (`config.js`: `API_BASE` is empty, content comes from `assets/demo-data.js`). Contact form, chatbot enquiries and Schedule-a-Demo bookings are POSTed to `/api/lead` (`LEAD_URL` in `config.js`), a tiny server-side proxy that adds the Task Tracker key and forwards to `https://tasktracker.softwaresiddhi.com/api/integrations/siddhi/leads`. The key never reaches the browser.
+- Sources sent: `contact form`, `chatbot`, `schedule demo` (demo = `type: demo` with `meeting_start/end` in UTC and `customer_timezone`). Duplicates (200 + `duplicate`) count as success; a 5xx is retried once with the same `external_id`.
+- Pick ONE hosting route (key = env var `TASKTRACKER_API_KEY`, never put it in a file you upload to a public repo):
+  - **Vercel**: import this folder; `api/lead.js` becomes `/api/lead`. Project Settings > Environment Variables > `TASKTRACKER_API_KEY`.
+  - **Netlify**: `netlify.toml` + `netlify/functions/lead.js` are ready. Site settings > Environment variables > `TASKTRACKER_API_KEY`.
+  - **cPanel / any PHP host**: upload the folder; `.htaccess` maps `/api/lead` to `api/lead.php`. Copy `api/config.sample.php` to `api/config.php` and paste the key.
+- Local test: `TASKTRACKER_API_KEY=... node server.js`.
+- Known change: there is no shared "already booked" list any more, so two visitors can pick the same slot; the Task Tracker side sees both meetings. No confirmation e-mail is sent by the website (the old backend did that).
+
+## v99 responsive fixes
+- 320px: "How Siddhi Softwares helps you" tabs wrap (no clipped pills); footer "Verify certificate" box fits the screen with side padding.
+- Tablet (<1060px): hero quadrant stat blocks are hidden so they no longer overlap "Tap to explore".
