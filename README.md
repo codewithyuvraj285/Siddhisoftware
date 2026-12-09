@@ -131,3 +131,10 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 ## v99 responsive fixes
 - 320px: "How Siddhi Softwares helps you" tabs wrap (no clipped pills); footer "Verify certificate" box fits the screen with side padding.
 - Tablet (<1060px): hero quadrant stat blocks are hidden so they no longer overlap "Tap to explore".
+
+## v100
+- If `config.js` has no `LEAD_URL` (old or cached file), the site now defaults to `/api/lead` instead of showing "Demo mode". Cache version `?v=100`.
+
+## v102
+- Schedule page: left/right panels can shrink (no clipped text on 320-420px). Tabs text smaller, active tab black.
+- Speed: demo content is preloaded in parallel with app.js; `vercel.json` / `netlify.toml` add long browser caching for images, CSS and JS.
