@@ -176,3 +176,6 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 /* ===== v75: loading % sits on the left side inside a circle; a red ring fills as the visitor scrolls and closes at 100% (section 2 fully shown). Hidden until the first scroll. ===== */
 
 /* ===== v77: smaller circle; fades out after scrolling stops or 1.5 s after reaching 100% ===== */
+
+/* v99: tablet - the small stat blocks collide with the "Tap to explore" titles, hide them below 1060px */
+@media(max-width:1060px){#heroRunway .tex{display:none}}

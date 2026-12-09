@@ -3,7 +3,7 @@
    Every conversation is sent to /api/chat and appears in Admin > Chat sheets. */
 (()=>{
 if(window.__skChat)return;window.__skChat=1;
-const C=window.SITE_CONFIG||{},API=(C.API_BASE||'').replace(/\/$/,''),K='sk_chat_v1';
+const C=window.SITE_CONFIG||{},API=(C.API_BASE||'').replace(/\/$/,''),LEAD=C.LEAD_URL===undefined?'/api/lead':(C.LEAD_URL||''),K='sk_chat_v1';
 let S={sid:'',msgs:[],step:'',lead:{}},queue=[],busy=false,typingTimer=null;
 try{S=Object.assign(S,JSON.parse(localStorage[K]||'{}'))}catch(e){}
 if(!Array.isArray(S.msgs))S.msgs=[];
@@ -136,9 +136,9 @@ function reco(){const L=S.lead,it=best((L.need||'')+' '+(L.who||''),[...pub('ser
 function ask(step,msg,q){S.step=step;prog();later(msg,q)}
 async function send(){const L=S.lead;let ok=true;
  const msg=[L.kind==='callback'?'Call back request via chatbot.':'Project enquiry via chatbot.',L.who&&'Business: '+L.who,L.need&&'Needs: '+L.need,L.stage&&'Stage: '+L.stage,L.budget&&'Budget: '+L.budget,L.time&&'Timeline: '+L.time,L.reco&&'Suggested: '+L.reco,L.how&&'Prefers: '+L.how,L.email&&'Email: '+L.email,'Page: '+location.pathname.split('/').pop()].filter(Boolean).join('\n');
- if(API){try{const r=await fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),budget:L.budget||'',message:msg})});ok=r.ok}catch(e){ok=false}}
- S.step='';S.done=ok||!API;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
- if(!API)return later(T('demo','Demo mode: nothing was sent. Once the backend is connected, your details will reach our team.'),menu());
+ if(LEAD){try{const r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'chatbot',name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),message:msg})});ok=r.ok}catch(e){ok=false}}
+ S.step='';S.done=ok||!LEAD;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
+ if(!LEAD)return later(T('demo','Demo mode: nothing was sent. Once the backend is connected, your details will reach our team.'),menu());
  const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.'),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
 function step(t){const L=S.lead;
  if(S.step==='who'&&eq(t,VIEW_ALL))return later('All industries we work with. Tap yours:',[...indAll(),'Something else','Start over']);

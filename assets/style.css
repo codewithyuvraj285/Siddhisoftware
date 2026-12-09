@@ -1316,3 +1316,28 @@ html body .hd .logo .brand-text{font-family:'Caladea',Cambria,Georgia,serif!impo
 .sab p{margin:0 0 18px;font-size:.95rem;line-height:1.6}
 .sab .sfree{margin:0;padding:12px 14px;border-radius:12px;background:var(--tint);border:1px solid var(--ln);font-size:.88rem;color:var(--mut)}
 @media(max-width:980px){.sab{margin-top:16px;padding-top:16px}}
+
+/* v99 responsive fixes */
+/* "How Siddhi Softwares helps you" tabs: wrap instead of being cut off, keep pill padding */
+@media(max-width:980px){
+  body .bt{flex-wrap:wrap;overflow:visible;gap:8px}
+  body .bi{padding:9px 16px;white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+}
+/* Verify certificate box: input + button always fit the screen */
+.ver form,.ft2 .ver form{display:flex;flex-wrap:nowrap;width:100%;max-width:347px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.ver input,.ft2 .ver input{flex:1 1 0;min-width:0;max-width:none;width:auto;box-sizing:border-box}
+.ver form .btn{flex:none}
+@media(max-width:360px){.ver input{padding:10px 12px}.ver form .btn{padding-left:14px;padding-right:14px}}
+@media(max-width:560px){.ver form,.ft2 .ver form{width:calc(100% - 32px)}.ver p,.ver h3,.ver .msg{padding-left:16px;padding-right:16px}}
+
+/* v101: "How Siddhi helps you" tabs - smaller text so it fits inside the pill, active tab text black */
+body .bt .bi{font-size:clamp(.78rem,3.4vw,.9rem);padding:8px 14px;line-height:1.2}
+body .bt .bi.on{color:#000;font-weight:500;padding-left:14px;padding-right:14px}
+@media(max-width:420px){body .bt .bi{font-size:.8rem;padding:7px 12px}body .bt .bi.on{padding-left:12px;padding-right:12px}}
+
+/* v101: schedule page - grid cells may shrink below their content so nothing is clipped on 320-420px phones */
+.sch>.sl,.sch>.sr,.sx,.sc1,.tp{min-width:0}
+@media(max-width:980px){.sch,.sch.wide{grid-template-columns:minmax(0,1fr)}}
+.sl,.sr,.sab,.sl .si{overflow-wrap:anywhere}
+.cg{min-width:0}
+@media(max-width:420px){.sr{padding:20px 14px}.sl{padding:20px 14px}}

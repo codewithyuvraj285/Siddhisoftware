@@ -22,7 +22,7 @@ const applyCfg=()=>{const x=(window.SITE_DB&&window.SITE_DB.settings)||{},num=(v
   if(x.schedNoBreak){SCH.breakFrom='';SCH.breakTo=''}
   SCH.ahead=Math.round(num(x.schedAhead,SCH.ahead));if(x.schedNotice!==undefined&&x.schedNotice!==''&&isFinite(parseFloat(x.schedNotice)))SCH.noticeHours=Math.max(0,parseFloat(x.schedNotice));
   const z=String(x.schedZones||'').split(/[\n,]+/).map(a=>a.trim()).filter(Boolean).filter(a=>{try{new Intl.DateTimeFormat('en',{timeZone:a});return true}catch(e){return false}});if(z.length)SCH.tzList=z};
-const CFG=window.SITE_CONFIG||{},API=(CFG.API_BASE||'').replace(/\/$/,'');
+const CFG=window.SITE_CONFIG||{},API=(CFG.API_BASE||'').replace(/\/$/,''),LEAD=CFG.LEAD_URL===undefined?'/api/lead':(CFG.LEAD_URL||'');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IST=330*6e4,MIN=6e4;
 const hm=t=>{const a=String(t).split(':');return(+a[0])*60+(+a[1]||0)};
@@ -94,11 +94,11 @@ function step2(){
   f.onsubmit=async e=>{e.preventDefault();m.textContent='';const d=Object.fromEntries(new FormData(f));go.disabled=true;
     const msg=['DEMO BOOKING','Slot (IST): '+fFull(new Date(st.slot),'Asia/Kolkata')+', '+fTime(new Date(st.slot),'Asia/Kolkata')+' - '+fTime(new Date(st.slot+SCH.minutes*MIN),'Asia/Kolkata'),'Customer time zone: '+tz+' ('+fTime(new Date(st.slot),tz)+')',d.guests?'Guests: '+d.guests:'',d.message?'Notes: '+d.message:''].filter(Boolean).join('\n');
     let x=null;
-    try{if(!API)throw 1;x=await fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone,service:'Demo: '+(d.service||'General'),message:msg,website:d.website,slot:new Date(st.slot).toISOString()})})}catch(err){x=null}
+    try{if(!LEAD)throw 1;x=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'schedule demo',name:d.name,email:d.email,phone:d.phone,service:d.service||'General',message:msg,website:d.website,slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),customer_timezone:tz})})}catch(err){x=null}
     if(x&&x.ok){st.apiDown=false;let mj={};try{mj=await x.json()}catch(e){}return done(d,!!mj.mail)}
     if(x&&x.status===409){booked.add(new Date(st.slot).toISOString());st.slot=null;st.step=1;init(true);alert('Sorry, this time was just booked. Please pick another time.');return}
     go.disabled=false;
-    let why=!API?'Online booking is not connected yet.':'We could not reach the booking server.';
+    let why=!LEAD?'Online booking is not connected yet.':'We could not reach the booking server.';
     if(x&&x.status===429)why='Too many requests from your network. Please wait a few minutes and try again.';
     else if(x&&x.status===400){let j={};try{j=await x.json()}catch(e){}
       if(/time/i.test(j.error||'')){st.slot=null;st.step=1;init(true);alert('This time is no longer available. Please pick another time.');return}
@@ -118,7 +118,7 @@ function done(d,mail){
 }
 async function init(keep){
   if(!keep&&API){try{const r=await fetch(API+'/api/booked',{cache:'no-store'});if(r.ok){booked=new Set(await r.json());st.apiDown=false}else st.apiDown=true}catch(e){st.apiDown=true}}
-  if(!API)st.apiDown=true;
+  st.apiDown=!LEAD&&!API;
   applyCfg();build();
   if(!keep||!st.y){const k=Object.keys(byKey()).sort()[0]||fKey(new Date(),tz);st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}
   else{const k=Object.keys(byKey()).sort()[0];if(k){st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}}
