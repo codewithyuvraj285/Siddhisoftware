@@ -3,6 +3,17 @@
 const DEFAULT_URL = 'https://tasktracker.softwaresiddhi.com/api/integrations/siddhi/leads';
 const SOURCES = { 'contact form': 'lead', 'chatbot': 'lead', 'schedule demo': 'demo' };
 
+const KEY_NAMES = ['TASKTRACKER_API_KEY', 'TASK_TRACKER_API_KEY', 'TASKTRACKER_KEY', 'TRACKER_API_KEY', 'TRACKER_KEY'];
+function getKey(env) {
+  env = env || process.env;
+  for (const n of KEY_NAMES) { const v = String(env[n] == null ? '' : env[n]).trim().replace(/^["']|["']$/g, '').trim(); if (v) return v; }
+  return '';
+}
+/* safe health info for GET /api/lead: never contains the key itself */
+function diag(env) {
+  env = env || process.env;
+  return { ok: true, keySet: !!getKey(env), keyEnvNamesSeen: Object.keys(env).filter(k => /task|track/i.test(k)), nodeVersion: process.version, fetchAvailable: typeof fetch === 'function', url: (env.TASKTRACKER_URL || DEFAULT_URL).replace(/^(https?:\/\/[^/]+).*/, '$1') };
+}
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, n);
 const rid = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
@@ -36,8 +47,8 @@ function build(b) {
 async function handle(body, env) {
   env = env || process.env;
   if (body && clean(body.website, 50)) return { status: 200, json: { ok: true } }; // honeypot: pretend success to bots
-  const key = env.TASKTRACKER_API_KEY;
-  if (!key) { console.error('[lead] TASKTRACKER_API_KEY is not set'); return { status: 500, json: { error: 'Server is not configured' } }; }
+  const key = getKey(env);
+  if (!key) { console.error('[lead] TASKTRACKER_API_KEY is not set'); return { status: 500, json: { error: 'Server is not configured', hint: 'TASKTRACKER_API_KEY missing in this deployment. Add it in hosting settings (scope: Functions) and redeploy. Open /api/lead in the browser to check.' } }; }
   const built = build(body);
   if (built.error) return { status: 400, json: { error: built.error } };
   const url = env.TASKTRACKER_URL || DEFAULT_URL;
@@ -50,12 +61,12 @@ async function handle(body, env) {
       if (r.status === 200 || r.status === 201) return { status: 200, json: { ok: true } };
       let txt = ''; try { txt = await r.text(); } catch (e) {}
       console.error('[lead] tracker status', r.status, txt.slice(0, 300));
-      if (r.status === 400) return { status: 400, json: { error: 'Please check your details' } };
+      if (r.status === 400) return { status: 400, json: { error: 'Please check your details', upstream: 400, detail: txt.slice(0, 300) } };
       if (r.status === 429) return { status: 429, json: { error: 'Too many requests' } };
       last = r.status;
       if (r.status < 500) break; // 401 etc: retry is pointless
     } catch (e) { console.error('[lead] network error', e && e.message); last = 0; }
   }
-  return { status: 502, json: { error: 'Could not send' } };
+  return { status: 502, json: { error: 'Could not send', upstream: last, hint: last === 401 || last === 403 ? 'Task Tracker rejected the API key (wrong key?)' : last === 0 ? 'Server could not reach Task Tracker (network/timeout)' : 'Task Tracker returned HTTP ' + last } };
 }
-module.exports = { handle, build };
+module.exports = { handle, build, diag, getKey };
