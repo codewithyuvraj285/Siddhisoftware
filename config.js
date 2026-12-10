@@ -1,8 +1,7 @@
 /* Site settings.
-   API_BASE : old backend address. Leave EMPTY: the site now runs without a backend (content from assets/demo-data.js).
-   LEAD_URL : where contact form, chatbot and demo bookings are sent. It is a small server-side proxy (api/lead)
-              that adds the Task Tracker API key, so the key is never visible in the browser.
-              Set it to '' to switch sending off (demo mode). */
+   API_BASE : old backend address. Leave EMPTY (site runs without a backend).
+   LEAD_URL : '' = no server-side proxy. Leads go straight to Task Tracker from the browser
+              (see tracker-config.js and assets/tracker.js). */
 (function(){
-  window.SITE_CONFIG={API_BASE:'',LEAD_URL:'/api/lead'};
+  window.SITE_CONFIG={API_BASE:'',LEAD_URL:''};
 })();

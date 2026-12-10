@@ -138,3 +138,22 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 ## v102
 - Schedule page: left/right panels can shrink (no clipped text on 320-420px). Tabs text smaller, active tab black.
 - Speed: demo content is preloaded in parallel with app.js; `vercel.json` / `netlify.toml` add long browser caching for images, CSS and JS.
+
+## v103: leads reach Task Tracker (fix)
+- Contact/Quotation form, chatbot and Schedule a Demo now send through `window.sendLead()` (in `config.js`): first `/api/lead` (proxy), and if that fails and `TRACKER_KEY` is set in `config.js`, straight to Task Tracker.
+- Local test: copy `.env.example` to `.env`, paste the key, run `node server.js`, open http://localhost:4000. The terminal prints a warning if the key is missing (missing key = "Could not send" / "booking server had a problem").
+- Real status of every failed send is logged in the browser Console as `[lead] ...`.
+- Cache version `?v=103`.
+
+## v104
+- `/api/lead` now has a health check: open https://YOUR-SITE/api/lead in the browser. It shows keySet true/false (never the key). POST errors now say why (missing key / Tracker rejected key / cannot reach Tracker) and the browser Console prints `[lead] server said: ...`.
+- Key lookup accepts TASKTRACKER_API_KEY (also TASK_TRACKER_API_KEY, TRACKER_KEY) and ignores stray quotes/spaces.
+- Cache version `?v=104`.
+
+## v105: direct Task Tracker integration (GitHub Pages, no backend) - TESTING ONLY
+- Files: `tracker-config.js` (URL + API key, the ONLY place for the key), `assets/tracker.js` (logic). Loaded on every page before `app.js`. `config.js` now has `LEAD_URL:''` (no proxy).
+- Contact/Quotation form -> `source: contact form`; chatbot -> `source: chatbot` (only after the visitor confirms name + phone, never for greetings); Schedule a Demo -> `type: demo` with `meeting_start/meeting_end` in UTC (`toISOString()`, the booked time is unchanged) and `customer_timezone` (`Asia/Calcutta` is sent as `Asia/Kolkata`).
+- One stable `external_id` per submission (same content within 15 min reuses it), a send already in progress is never repeated, buttons are disabled while sending.
+- 200/201 = success (also `duplicate:true`); 400 = not retried; 401 = logged as a configuration error (key never printed); 429 = one retry after 60 s; 5xx / network = one retry with the same payload. Nothing sensitive is written to the console.
+- SECURITY: on GitHub Pages `tracker-config.js` is public. Anyone can read the key and create fake leads. Use only for testing. For production use a backend/serverless proxy (`api/lead.js`, `netlify/functions/lead.js` or `api/lead.php` are still in the project: set `LEAD_URL` back to `/api/lead`), rotate the key, and remove it from Git history. Task Tracker must allow CORS (header `X-API-Key`) for your site's domain.
+- Cache version `?v=105`.
