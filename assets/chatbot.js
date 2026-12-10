@@ -62,7 +62,7 @@ function refresh(){
  $('skr').querySelector('span').textContent=T('restart','Restart');$('skr').setAttribute('aria-label',T('restartLabel','Restart chat'));
  $('ski').placeholder=T('placeholder','Type your message');
  $('sks').textContent=T('send','Send');
- $('skn').textContent=API?T('note','Your messages are saved so our team can follow up.'):T('noteDemo','Demo mode: messages are not saved or sent.');
+ $('skn').textContent=API?T('note','Your messages are saved so our team can follow up.'):T('noteDemo','Your details go to our team when you confirm them.');
  if(!$('skp').hidden&&S.msgs.length<2)quick(menu());
 }
 window.addEventListener('sitedata',refresh);
@@ -136,10 +136,10 @@ function reco(){const L=S.lead,it=best((L.need||'')+' '+(L.who||''),[...pub('ser
 function ask(step,msg,q){S.step=step;prog();later(msg,q)}
 async function send(){const L=S.lead;let ok=true;
  const msg=[L.kind==='callback'?'Call back request via chatbot.':'Project enquiry via chatbot.',L.who&&'Business: '+L.who,L.need&&'Needs: '+L.need,L.stage&&'Stage: '+L.stage,L.budget&&'Budget: '+L.budget,L.time&&'Timeline: '+L.time,L.reco&&'Suggested: '+L.reco,L.how&&'Prefers: '+L.how,L.email&&'Email: '+L.email,'Page: '+location.pathname.split('/').pop()].filter(Boolean).join('\n');
- if(Tracker.enabled){try{const r=await Tracker.send({source:'chatbot',name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),message:msg});ok=r.ok}catch(e){ok=false}}
- S.step='';S.done=ok||!Tracker.enabled;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
- if(!Tracker.enabled)return later(T('demo','Demo mode: nothing was sent. Once the backend is connected, your details will reach our team.'),menu());
- const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.'),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
+ if(SheetLead.enabled){try{const r=await SheetLead.send({source:'chatbot',name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),message:msg});ok=r.ok}catch(e){ok=false}}
+ S.step='';S.done=ok||!SheetLead.enabled;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
+ if(!SheetLead.enabled)return later(T('demo','Not connected yet: paste the Google Sheet Web App URL in sheet-config.js.'),menu());
+ const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.')+SheetLead.why(),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
 function step(t){const L=S.lead;
  if(S.step==='who'&&eq(t,VIEW_ALL))return later('All industries we work with. Tap yours:',[...indAll(),'Something else','Start over']);
  if(eq(t,'Start over')){S.step='';S.lead={};prog();return later('No problem. What would you like to do?',menu())}
