@@ -157,3 +157,12 @@ No build step. Pages: index.html, list.html?t=service, detail.html?t=post&s=slug
 - 200/201 = success (also `duplicate:true`); 400 = not retried; 401 = logged as a configuration error (key never printed); 429 = one retry after 60 s; 5xx / network = one retry with the same payload. Nothing sensitive is written to the console.
 - SECURITY: on GitHub Pages `tracker-config.js` is public. Anyone can read the key and create fake leads. Use only for testing. For production use a backend/serverless proxy (`api/lead.js`, `netlify/functions/lead.js` or `api/lead.php` are still in the project: set `LEAD_URL` back to `/api/lead`), rotate the key, and remove it from Git history. Task Tracker must allow CORS (header `X-API-Key`) for your site's domain.
 - Cache version `?v=105`.
+
+## v106: frontend only (no backend files)
+- Removed: `api/`, `netlify/`, `netlify.toml`, the proxy in `server.js`, PHP rules in `.htaccess`. The old `backend/` folder is not part of this package.
+- Enquiries (Contact/Quotation form, chatbot, Schedule a Demo) go straight from the browser to Task Tracker (`tracker-config.js` + `assets/tracker.js`). Nothing else is called.
+- `tracker-config.js` holds the API key for TESTING. It is public on GitHub Pages: rotate it and move to a secure proxy before production.
+- Local test: `node server.js` -> http://localhost:4000 (or just upload the folder to GitHub Pages).
+
+## v108: leads go to Google Sheets
+- Task Tracker integration and its API key are removed. See `google-apps-script/SETUP.md`; paste the Web App URL in `sheet-config.js`. Older notes above about Task Tracker no longer apply.
