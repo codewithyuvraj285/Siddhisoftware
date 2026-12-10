@@ -94,11 +94,11 @@ function step2(){
   f.onsubmit=async e=>{e.preventDefault();m.textContent='';const d=Object.fromEntries(new FormData(f));go.disabled=true;
     const msg=['DEMO BOOKING','Slot (IST): '+fFull(new Date(st.slot),'Asia/Kolkata')+', '+fTime(new Date(st.slot),'Asia/Kolkata')+' - '+fTime(new Date(st.slot+SCH.minutes*MIN),'Asia/Kolkata'),'Customer time zone: '+tz+' ('+fTime(new Date(st.slot),tz)+')',d.guests?'Guests: '+d.guests:'',d.message?'Notes: '+d.message:''].filter(Boolean).join('\n');
     let x=null;
-    try{if(!LEAD)throw 1;x=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'schedule demo',name:d.name,email:d.email,phone:d.phone,service:d.service||'General',message:msg,website:d.website,slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),customer_timezone:tz})})}catch(err){x=null}
+    try{if(!Tracker.enabled)throw 1;x=await Tracker.send({source:'schedule demo',name:d.name,email:d.email,phone:d.phone,service:d.service||'General',message:msg,website:d.website,slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),customer_timezone:tz})}catch(err){x=null}
     if(x&&x.ok){st.apiDown=false;let mj={};try{mj=await x.json()}catch(e){}return done(d,!!mj.mail)}
     if(x&&x.status===409){booked.add(new Date(st.slot).toISOString());st.slot=null;st.step=1;init(true);alert('Sorry, this time was just booked. Please pick another time.');return}
     go.disabled=false;
-    let why=!LEAD?'Online booking is not connected yet.':'We could not reach the booking server.';
+    let why=!Tracker.enabled?'Online booking is not connected yet.':'We could not reach the booking server.';
     if(x&&x.status===429)why='Too many requests from your network. Please wait a few minutes and try again.';
     else if(x&&x.status===400){let j={};try{j=await x.json()}catch(e){}
       if(/time/i.test(j.error||'')){st.slot=null;st.step=1;init(true);alert('This time is no longer available. Please pick another time.');return}
