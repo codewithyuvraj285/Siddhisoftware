@@ -179,3 +179,6 @@ html.intro:not(.go-copy) #heroRunway .ticker,html.intro:not(.go-copy) #heroRunwa
 
 /* v99: tablet - the small stat blocks collide with the "Tap to explore" titles, hide them below 1060px */
 @media(max-width:1060px){#heroRunway .tex{display:none}}
+
+/* v112: on phones the "Scroll to explore" text sat on top of the client logo strip */
+@media(max-width:700px){#heroRunway .scroll-cue{display:none}}
