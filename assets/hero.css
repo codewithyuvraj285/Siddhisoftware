@@ -20,7 +20,7 @@
 #heroRunway .sig{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,5vw,90px);text-align:left;padding:calc(var(--hh) + 20px) clamp(22px,5vw,80px) 130px}
 #heroRunway .logoTravel{flex:none;width:clamp(170px,19vw,300px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vw,16px);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 10px 30px rgba(109,61,240,.22))}
 #heroRunway .lt-tri{width:52%;height:auto;transform-origin:50% 50%}
-#heroRunway .lt-word{width:76%;height:auto}
+#heroRunway .lt-word{display:none}
 #heroRunway .copy{max-width:760px;transform-origin:50% 50%}
 #heroRunway .eyebrow{margin:0 0 20px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-weight:600;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#e9dcff}
 #heroRunway .eyebrow .hi{display:inline-block;padding:6px 20px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);font:500 clamp(1.15rem,1.7vw,1.5rem)/1.5 "Noto Sans Devanagari",var(--f);letter-spacing:0;text-transform:none;color:#ffe2a6}
