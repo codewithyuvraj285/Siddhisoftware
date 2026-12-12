@@ -113,13 +113,19 @@ function done(d,mail){
   r.className='sch ok';
   r.innerHTML=`<div class="cf"><div class="ck" aria-hidden="true">✓</div><h2>${esc(T('schedDone','Your meeting is successfully scheduled'))}</h2><p class="mu">${mail&&d.email?esc(T('schedMailSent','A confirmation has been sent to'))+' '+esc(d.email)+'. ':''}${esc(T('schedLinkLater','We will share the meeting link before the demo.'))}</p><div class="cb"><h3>${esc(SCH.title)}</h3><p class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${SCH.minutes} min</p>${info()}</div><div class="acts" style="justify-content:center"><a class="btn sm" href="${esc(g)}" target="_blank" rel="noopener">${esc(T('schedGcal','Add to Google Calendar'))}</a><a class="btn ghost sm" download="siddhi-demo.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">${esc(T('schedIcs','Download .ics'))}</a><a class="btn ghost sm" href="index.html">${esc(T('schedHome','Back to home'))}</a></div></div>`;
 }
-async function init(keep){
-  if(!keep){booked=new Set(await TT.booked());st.apiDown=false}
+function init(keep){
   st.apiDown=false;
   applyCfg();build();
   if(!keep||!st.y){const k=Object.keys(byKey()).sort()[0]||fKey(new Date(),tz);st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}
   else{const k=Object.keys(byKey()).sort()[0];if(k){st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}}
   step1();
+  /* taken times load in the background: the calendar never waits for (or breaks on) the booking server */
+  if(!keep&&window.TT)TT.booked().then(l=>{
+    if(!Array.isArray(l)||!l.length)return;
+    booked=new Set(l);build();
+    if(st.slot&&booked.has(new Date(st.slot).toISOString()))st.slot=null;
+    if(st.step===1)step1();
+  }).catch(()=>{});
 }
 let started=false;const go=()=>{if(started||!root())return;started=true;init(false)};
 window.addEventListener('sitedata',go);if(window.SITE_DB&&root())go();

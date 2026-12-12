@@ -32,9 +32,10 @@
   }
 
   function booked() {
-    return fetch(BASE + '/booked-slots', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .catch(function () { return []; });
+    var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, 8000);
+    return fetch(BASE + '/booked-slots', { cache: 'no-store', signal: ac ? ac.signal : undefined })
+      .then(function (r) { clearTimeout(t); return r.ok ? r.json() : []; })
+      .catch(function () { clearTimeout(t); return []; });
   }
 
   window.TT = { send: send, booked: booked };
