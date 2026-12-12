@@ -94,18 +94,15 @@ function step2(){
   f.onsubmit=async e=>{e.preventDefault();m.textContent='';const d=Object.fromEntries(new FormData(f));go.disabled=true;
     const msg=['DEMO BOOKING','Slot (IST): '+fFull(new Date(st.slot),'Asia/Kolkata')+', '+fTime(new Date(st.slot),'Asia/Kolkata')+' - '+fTime(new Date(st.slot+SCH.minutes*MIN),'Asia/Kolkata'),'Customer time zone: '+tz+' ('+fTime(new Date(st.slot),tz)+')',d.guests?'Guests: '+d.guests:'',d.message?'Notes: '+d.message:''].filter(Boolean).join('\n');
     let x=null;
-    try{if(!SheetLead.enabled)throw 1;x=await SheetLead.send({source:'schedule demo',name:d.name,email:d.email,phone:d.phone,service:d.service||'General',message:msg,website:d.website,slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),customer_timezone:tz})}catch(err){x=null}
-    if(x&&x.ok){st.apiDown=false;let mj={};try{mj=await x.json()}catch(e){}return done(d,!!mj.mail)}
-    if(x&&x.status===409){booked.add(new Date(st.slot).toISOString());st.slot=null;st.step=1;init(true);alert('Sorry, this time was just booked. Please pick another time.');return}
+    try{x=await TT.send('demos',{name:d.name,email:d.email,phone:d.phone,service:d.service||'',slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),timezone:tz,guests:d.guests||'',notes:d.message||'',website:d.website})}catch(err){x=null}
+    if(x&&x.ok){st.apiDown=false;return done(d,!!(x.data&&x.data.mail))}
+    if(x&&x.status===409){booked.add(new Date(st.slot).toISOString());st.slot=null;st.step=1;init(true);alert((x.data&&x.data.message)||'Sorry, this time was just booked. Please pick another time.');return}
     go.disabled=false;
-    let why=!SheetLead.enabled?'Online booking is not connected yet.':'We could not reach the booking server.';
-    if(x&&x.status===429)why='Too many requests from your network. Please wait a few minutes and try again.';
-    else if(x&&x.status===400){let j={};try{j=await x.json()}catch(e){}
-      if(/time/i.test(j.error||'')){st.slot=null;st.step=1;init(true);alert('This time is no longer available. Please pick another time.');return}
-      why=(j.error||'Please check your details')+'.'}
-    else if(x)why='The booking server had a problem.';
+    let why='We could not reach the booking server.';
+    if(x&&[403,422,429].includes(x.status)&&x.data&&x.data.message)why=x.data.message;
+    else if(x&&x.status>=500)why='The booking server had a problem.';
     const wa=waLink(d);
-    m.innerHTML=esc(why+SheetLead.why())+(wa?' <a href="'+esc(wa)+'" target="_blank" rel="noopener">'+esc(T('schedWa','Send this booking request on WhatsApp'))+'</a>':' Please call us to confirm your time.');
+    m.innerHTML=esc(why)+(wa?' <a href="'+esc(wa)+'" target="_blank" rel="noopener">'+esc(T('schedWa','Send this booking request on WhatsApp'))+'</a>':' Please call us to confirm your time.');
   };
 }
 const pad=n=>String(n).padStart(2,'0'),iso=ts=>{const d=new Date(ts);return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'};
@@ -117,8 +114,8 @@ function done(d,mail){
   r.innerHTML=`<div class="cf"><div class="ck" aria-hidden="true">✓</div><h2>${esc(T('schedDone','Your meeting is successfully scheduled'))}</h2><p class="mu">${mail&&d.email?esc(T('schedMailSent','A confirmation has been sent to'))+' '+esc(d.email)+'. ':''}${esc(T('schedLinkLater','We will share the meeting link before the demo.'))}</p><div class="cb"><h3>${esc(SCH.title)}</h3><p class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${SCH.minutes} min</p>${info()}</div><div class="acts" style="justify-content:center"><a class="btn sm" href="${esc(g)}" target="_blank" rel="noopener">${esc(T('schedGcal','Add to Google Calendar'))}</a><a class="btn ghost sm" download="siddhi-demo.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">${esc(T('schedIcs','Download .ics'))}</a><a class="btn ghost sm" href="index.html">${esc(T('schedHome','Back to home'))}</a></div></div>`;
 }
 async function init(keep){
-  if(!keep&&API){try{const r=await fetch(API+'/api/booked',{cache:'no-store'});if(r.ok){booked=new Set(await r.json());st.apiDown=false}else st.apiDown=true}catch(e){st.apiDown=true}}
-  st.apiDown=!SheetLead.enabled;
+  if(!keep){booked=new Set(await TT.booked());st.apiDown=false}
+  st.apiDown=false;
   applyCfg();build();
   if(!keep||!st.y){const k=Object.keys(byKey()).sort()[0]||fKey(new Date(),tz);st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}
   else{const k=Object.keys(byKey()).sort()[0];if(k){st.y=+k.slice(0,4);st.m=+k.slice(5,7)-1}}

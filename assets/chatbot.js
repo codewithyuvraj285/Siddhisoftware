@@ -134,12 +134,10 @@ function reco(){const L=S.lead,it=best((L.need||'')+' '+(L.who||''),[...pub('ser
  if(!it)return later(intro+': our team will first understand your workflow and suggest the best way, with a written scope and fixed cost. Shall we take your contact details?',['Yes, continue','Our services','Start over']);
  later(intro+':\n\n'+infoOf(it)+'\n\nWe can start with a free consultation and a fixed-cost plan. Shall we take your contact details so a specialist can reach you?',['Yes, continue',{t:'View '+nice(it.title),href:uurl(it)},'Our services','Start over'])}
 function ask(step,msg,q){S.step=step;prog();later(msg,q)}
-async function send(){const L=S.lead;let ok=true;
- const msg=[L.kind==='callback'?'Call back request via chatbot.':'Project enquiry via chatbot.',L.who&&'Business: '+L.who,L.need&&'Needs: '+L.need,L.stage&&'Stage: '+L.stage,L.budget&&'Budget: '+L.budget,L.time&&'Timeline: '+L.time,L.reco&&'Suggested: '+L.reco,L.how&&'Prefers: '+L.how,L.email&&'Email: '+L.email,'Page: '+location.pathname.split('/').pop()].filter(Boolean).join('\n');
- if(SheetLead.enabled){try{const r=await SheetLead.send({source:'chatbot',name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),message:msg});ok=r.ok}catch(e){ok=false}}
- S.step='';S.done=ok||!SheetLead.enabled;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
- if(!SheetLead.enabled)return later(T('demo','Not connected yet: paste the Google Sheet Web App URL in sheet-config.js.'),menu());
- const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.')+SheetLead.why(),v),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
+async function send(){const L=S.lead;let ok=true,errMsg='';
+ try{const r=await TT.send('leads',{form:'chatbot',name:L.name,phone:L.phone,email:L.email||'',service:(L.need||T('leadService','Chatbot enquiry')).slice(0,140),business:L.who||'',stage:L.stage||'',budget:L.budget||'',start:L.time||'',suggested:L.reco||'',contact_via:L.how||'',message:L.kind==='callback'?'Call back request':''});ok=r.ok;if(!ok&&(r.status===422||r.status===429)&&r.data&&r.data.message)errMsg=r.data.message}catch(e){ok=false}
+ S.step='';S.done=ok;prog();flush({name:L.name,phone:L.phone,email:L.email||''});save();
+ const v=vars();later(ok?F(T('thanks','Thank you {name}. Our team will contact you on {phone} within one working day.'),{...v,name:L.name,phone:L.phone}):(errMsg||F(T('fail','Sorry, we could not send your details. Please call or WhatsApp us on +{phone}.'),v)),ok?['Our services','Book a demo','Main menu']:[{t:'Call us',href:'tel:+'+v.phone},'Main menu'])}
 function step(t){const L=S.lead;
  if(S.step==='who'&&eq(t,VIEW_ALL))return later('All industries we work with. Tap yours:',[...indAll(),'Something else','Start over']);
  if(eq(t,'Start over')){S.step='';S.lead={};prog();return later('No problem. What would you like to do?',menu())}
