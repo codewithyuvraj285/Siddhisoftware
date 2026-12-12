@@ -28,6 +28,9 @@ const IST=330*6e4,MIN=6e4;
 const hm=t=>{const a=String(t).split(':');return(+a[0])*60+(+a[1]||0)};
 let tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata'}catch(e){return'Asia/Kolkata'}})();
 const zones=()=>{const z=[tz,...SCH.tzList];return z.filter((a,i)=>z.indexOf(a)===i)};
+/* browsers may report old IANA names (Asia/Calcutta); the server only knows the current ones */
+const TZ_ALIAS={'Asia/Calcutta':'Asia/Kolkata','Asia/Katmandu':'Asia/Kathmandu','Asia/Saigon':'Asia/Ho_Chi_Minh','Asia/Rangoon':'Asia/Yangon','Asia/Dacca':'Asia/Dhaka','Asia/Thimbu':'Asia/Thimphu','Asia/Ujung_Pandang':'Asia/Makassar','Asia/Istanbul':'Europe/Istanbul','Europe/Kiev':'Europe/Kyiv','America/Buenos_Aires':'America/Argentina/Buenos_Aires','America/Indianapolis':'America/Indiana/Indianapolis','Atlantic/Faeroe':'Atlantic/Faroe','Pacific/Truk':'Pacific/Chuuk'};
+const ttz=z=>TZ_ALIAS[z]||z;
 const zname=z=>{try{const n=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:'long'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName');return n?n.value:z}catch(e){return z}};
 const fTime=(d,z)=>new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(/\s?(AM|PM)/,(m,a)=>' '+a.toLowerCase());
 const fKey=(d,z)=>new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
@@ -94,7 +97,11 @@ function step2(){
   f.onsubmit=async e=>{e.preventDefault();m.textContent='';const d=Object.fromEntries(new FormData(f));go.disabled=true;
     const msg=['DEMO BOOKING','Slot (IST): '+fFull(new Date(st.slot),'Asia/Kolkata')+', '+fTime(new Date(st.slot),'Asia/Kolkata')+' - '+fTime(new Date(st.slot+SCH.minutes*MIN),'Asia/Kolkata'),'Customer time zone: '+tz+' ('+fTime(new Date(st.slot),tz)+')',d.guests?'Guests: '+d.guests:'',d.message?'Notes: '+d.message:''].filter(Boolean).join('\n');
     let x=null;
-    try{x=await TT.send('demos',{name:d.name,email:d.email,phone:d.phone,service:d.service||'',slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),timezone:tz,guests:d.guests||'',notes:d.message||'',website:d.website})}catch(err){x=null}
+    const body={name:d.name,email:d.email,phone:d.phone,service:d.service||'',slot:new Date(st.slot).toISOString(),slot_end:new Date(st.slot+SCH.minutes*MIN).toISOString(),timezone:ttz(tz),guests:d.guests||'',notes:d.message||'',website:d.website,id:st.bid=st.bid||('D-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8))};
+    try{x=await TT.send('demos',body);
+      /* timezone is optional: if the server still dislikes it, send once more without it (same id, so never twice) */
+      if(x&&x.status===422&&x.data&&x.data.errors&&x.data.errors.timezone){delete body.timezone;x=await TT.send('demos',body)}
+    }catch(err){x=null}
     if(x&&x.ok){st.apiDown=false;return done(d,!!(x.data&&x.data.mail))}
     if(x&&x.status===409){booked.add(new Date(st.slot).toISOString());st.slot=null;st.step=1;init(true);alert((x.data&&x.data.message)||'Sorry, this time was just booked. Please pick another time.');return}
     go.disabled=false;
