@@ -1,0 +1,5 @@
+# Production robots.txt for https://siddhisoftwares.com
+User-agent: *
+Allow: /
+
+Sitemap: https://siddhisoftwares.com/sitemap.xml
