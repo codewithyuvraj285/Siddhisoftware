@@ -6,7 +6,7 @@ function boot(){
 if(!document.getElementById('heroRunway')||window.__hrInit)return;window.__hrInit=1;
 var r=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(rm)r.classList.add('rm');if(matchMedia('(max-width:760px)').matches)r.classList.add('sm');
-if(!rm&&scrollY<=60)r.classList.add('intro');
+if(!rm&&scrollY<=60&&!matchMedia('(max-width:900px)').matches)r.classList.add('intro');
 const root=document.documentElement,$=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>[...(c||document).querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
 const RM=root.classList.contains('rm'),SMALL=()=>innerWidth<=760;
@@ -54,7 +54,7 @@ function drawThreads(t){
 /* hero: scroll choreography */
 const copy=$('#heroCopy'),tick=$('#heroTicker'),cue=$('#scrollCue'),logoT=$('#logoTravel'),board=$('#boardLayer'),wash=$('#wash'),cross={n:$('#cN'),s:$('#cS'),w:$('#cW'),e:$('#cE')},hub=$('#hub'),texs=$$('.tex'),qts=$$('.qtitle');
 const hubRing=$('#hubRing'),RC=2*Math.PI*48;let lastPct=-1;
-const tri=$('.lt-tri'),word=$('.lt-word'),intro={t0:0,done:RM||scrollY>60,tri:null};
+const tri=$('.lt-tri'),word=$('.lt-word'),intro={t0:0,done:RM||scrollY>60||matchMedia('(max-width:900px)').matches,tri:null};
 function startIntro(){
  if(intro.done){root.classList.add('go-hdr','go-copy');return}
  const lr=logoT.getBoundingClientRect(),tr=tri.getBoundingClientRect(),sr=stage.getBoundingClientRect();
