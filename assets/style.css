@@ -269,8 +269,8 @@ body[data-page=home] .ibtn{background:rgba(255,255,255,.08);border-color:rgba(25
 .sch{display:grid;grid-template-columns:minmax(260px,380px) 1fr;max-width:1000px;margin:auto;background:var(--card);border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 50px rgba(19,10,46,.12);overflow:hidden;min-height:560px}
 .sch.wide{max-width:1080px;grid-template-columns:minmax(260px,330px) 1fr}
 .sl{padding:28px 30px;border-right:1px solid var(--ln);position:relative}
-.sl .sbn{margin:0;color:var(--mut);font-weight:600;font-size:15px;text-align:left}.sl h1,.sl h2,.sr h2{text-align:left}
-.sl h1,.sl .sch-t{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:4px 0 18px;letter-spacing:-.02em}
+.sl .sbn{margin:0;color:var(--mut);font-weight:600;font-size:15px;text-align:left}.sl h1,.sr h2{text-align:left}
+.sl h1{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:4px 0 18px;letter-spacing:-.02em}
 .si{display:flex;gap:10px;align-items:flex-start;color:var(--mut);font-weight:600;font-size:14.5px;margin:10px 0;line-height:1.45}.si svg{flex:none;margin-top:1px}
 .bk{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;margin-bottom:12px}.bk:hover{background:var(--tint)}
 .sr{padding:28px 32px}.sr h2{font-size:1.35rem;margin-bottom:18px;letter-spacing:-.01em}
