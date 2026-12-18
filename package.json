@@ -1,1 +1,16 @@
-{"name":"siddhi-frontend","version":"2.0.0","private":true,"scripts":{"start":"node server.js","seo":"node seo/build-seo.js && node seo/validate.js"}}
+{
+  "name": "siddhi-frontend",
+  "version": "2.1.0",
+  "description": "Siddhi Softwares website: static HTML/CSS/JS, no build step needed to run.",
+  "private": true,
+  "assetVersion": "122",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seo": "node seo/build-seo.js && node seo/validate.js",
+    "validate": "node seo/validate.js",
+    "bump": "node seo/bump-version.js"
+  }
+}

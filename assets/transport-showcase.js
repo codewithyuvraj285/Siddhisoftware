@@ -360,5 +360,5 @@
 
   const EX = { apply, block, MARK };
   if (typeof module !== 'undefined' && module.exports) module.exports = EX;
-  else window.CX77 = EX; /* also loaded by the website (assets/js/transport-showcase.js) so old backend data gets the block too */
+  else window.CX77 = EX; /* also loaded by the website (assets/transport-showcase.js) so old backend data gets the block too */
 })();

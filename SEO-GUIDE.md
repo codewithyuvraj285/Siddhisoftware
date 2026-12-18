@@ -3,7 +3,7 @@
 ## How it works
 - `seo-config.js` is the single place for SEO settings: production URL, business details, GA4 ID, Search Console code.
 - Any address other than siddhisoftwares.com / www (GitHub Pages, localhost, previews) is automatically `noindex,nofollow`. Canonical, Open Graph, schema and sitemap URLs always point to https://siddhisoftwares.com.
-- `seo/` builds 10 landing pages, a blog hub with 6 articles, `404.html`, `sitemap.xml` and `robots.txt` as plain HTML (no JavaScript needed to read them). After editing content or adding admin items run:
+- `seo/build-seo.js` (page text in `seo/`) builds 10 landing pages, a blog hub with 6 articles, `404.html`, `sitemap.xml` and `robots.txt` as plain HTML (no JavaScript needed to read them). After editing content or adding admin items run:
   `cd frontend && node seo/build-seo.js && node seo/validate.js`   (or `npm run seo`)
 - All links in generated pages are relative, so they work on a GitHub Pages sub-path and on the final domain.
 

@@ -1,6 +1,6 @@
-/* Cache-busting helper.   Usage:  node scripts/bump-version.js [number]
+/* Cache-busting helper.   Usage:  node seo/bump-version.js [number]
    Raises (or sets) the "?v=NNN" suffix used on every local script/stylesheet link, then rebuilds the generated pages.
-   The number lives in package.json > assetVersion; run this after changing any file under assets/ or config/. */
+   The number lives in package.json > assetVersion; run this after changing any file under assets/ or the config files. */
 const fs = require('fs'),
   path = require('path'),
   cp = require('child_process');
@@ -14,7 +14,7 @@ if (!/^\d+$/.test(next)) {
 }
 
 const LOCAL =
-  /((?:src|href)=["'](?:\.\.\/)*(?:\.\/)?(?:config\/(?:site|seo)\.js|assets\/(?:css|js|data)\/[\w.-]+\.(?:css|js)))\?v=\d+/g;
+  /((?:src|href)=["'](?:\.\.\/)*(?:\.\/)?(?:config\.js|seo-config\.js|assets\/[\w.-]+\.(?:css|js)))\?v=\d+/g;
 const SKIP = new Set(['node_modules', '.git']);
 let changed = 0;
 (function walk(dir) {
@@ -36,7 +36,7 @@ let changed = 0;
 })(ROOT);
 
 /* the demo-data loader inside app.js */
-const appFile = path.join(ROOT, 'assets/js/app.js'),
+const appFile = path.join(ROOT, 'assets/app.js'),
   app = fs.readFileSync(appFile, 'utf8');
 fs.writeFileSync(appFile, app.replace(/(assets\/data\/demo-data\.js\?v=)\d+/, '$1' + next));
 

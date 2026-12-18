@@ -285,5 +285,5 @@
   const EX = { apply };
   if (typeof module !== 'undefined' && module.exports) module.exports = EX;
   else
-    window.CX78 = EX; /* also loaded by the website (assets/js/card-graphics.js) so old backend data gets the pictures too */
+    window.CX78 = EX; /* also loaded by the website (assets/card-graphics.js) so old backend data gets the pictures too */
 })();
