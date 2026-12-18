@@ -1,0 +1,41 @@
+SIDDHI SOFTWARES - CPANEL UPLOAD PACKAGE
+========================================
+
+UPLOAD (shared hosting / cPanel)
+1. Open cPanel -> File Manager.
+2. Open the domain document root (usually public_html; addon domains may have a different folder).
+3. Take a backup of the existing website before replacing files.
+4. Upload this ZIP into that document-root folder.
+5. Select the ZIP -> Extract. Extract directly into the document-root folder.
+6. Confirm that index.html, .htaccess, config.js, seo-config.js and the assets folder are directly inside the document root.
+   Do NOT leave them nested inside another folder.
+7. Visit https://your-domain/ and test contact, chatbot and demo forms.
+
+PACKAGE CONTENTS
+- Static HTML/CSS/JS website; no Node.js app or build command is required on cPanel.
+- .htaccess contains Apache redirects, 404 handling and basic compression/cache rules.
+- SEO pages, blog pages, sitemap.xml, robots.txt and all referenced assets are included.
+- Development-only files (tests, Node local server, npm package files, source generators and Git settings)
+  are intentionally not included in this upload package.
+
+IMPORTANT: TASK TRACKER
+config.js points to the configured Task Tracker public endpoint. The source project documentation says
+that the real Task Tracker endpoint/CORS contract has not yet been verified against the live server.
+Before launch, confirm that the endpoint accepts requests from your production domain and test:
+contact form, chatbot lead, demo booking, booked slots and job applications.
+Never add a private API key to config.js or any public frontend file.
+
+HTTPS
+Enable/force SSL for the domain in cPanel (e.g. AutoSSL). The .htaccess canonical redirect is intended
+for siddhisoftwares.com and redirects www to the non-www HTTPS domain.
+
+ROLLBACK
+Keep your backup ZIP or copied previous public_html files so you can restore the old site if needed.
+
+SEO UPDATE: This package includes server-rendered SEO landing pages in their own folders. Upload all folders without renaming them. Confirm each URL returns HTTP 200 after upload. Submit https://siddhisoftwares.com/sitemap.xml in Google Search Console.
+
+SEO IMPLEMENTATION UPDATE
+- Upload the complete ZIP contents into public_html, preserving all folders such as blog/, transport-management-software/, school-management-software/ and assets/.
+- Do not upload only the files from the ZIP root; keep the new SEO page folders intact.
+- The sitemap now lists 110 canonical URLs. After the production upload, submit https://siddhisoftwares.com/sitemap.xml in Google Search Console.
+- Read SEO-IMPLEMENTATION-REPORT.md for the implemented changes, validation results and remaining owner actions.
