@@ -13,7 +13,6 @@
 | / | software development company in Bilaspur Chhattisgarh | custom software, website and app development |
 | /software-company-bilaspur/ | software company in Bilaspur | IT company in Bilaspur, software development services Bilaspur |
 | /software-development-company-chhattisgarh/ | software development company in Chhattisgarh | custom software Chhattisgarh, IT company Chhattisgarh |
-| /software-company-raipur/ | software company in Raipur (service area) | software development services Raipur, website development Raipur |
 | /transport-management-software/ | transport management software | transport management system, fleet management software, logistics management software, transport billing software, transport software in Chhattisgarh |
 | /school-management-software/ | school management software | school ERP software, school fee management software, school attendance management system |
 | /hospital-management-software/ | hospital management software | hospital ERP software, patient management system |

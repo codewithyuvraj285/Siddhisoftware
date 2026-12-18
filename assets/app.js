@@ -1485,7 +1485,6 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
     const L = [
       ['software-company-bilaspur/', 'Software company in Bilaspur'],
       ['software-development-company-chhattisgarh/', 'Software development in Chhattisgarh'],
-      ['software-company-raipur/', 'For Raipur businesses'],
       ['transport-management-software/', 'Transport management software'],
       ['school-management-software/', 'School management software'],
       ['hospital-management-software/', 'Hospital management software'],

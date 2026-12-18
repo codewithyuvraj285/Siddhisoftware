@@ -37,7 +37,7 @@ module.exports = [
       },
       {
         h2: 'Serving businesses beyond Bilaspur',
-        html: '<p>Our office is in Bilaspur. We also work with businesses in [[software-company-raipur|Raipur]], Durg, Bhilai, Korba, Raigarh and across [[software-development-company-chhattisgarh|Chhattisgarh]] through calls, video meetings and shared demo links.</p>'
+        html: '<p>Our office is in Bilaspur. We also work with businesses in Raipur, Durg, Bhilai, Korba, Raigarh and across [[software-development-company-chhattisgarh|Chhattisgarh]] through calls, video meetings and shared demo links.</p>'
       }
     ],
     faqs: [
@@ -107,7 +107,7 @@ module.exports = [
       },
       {
         h2: 'How we work with clients across the state',
-        html: '<p>We are based in [[software-company-bilaspur|Bilaspur]]. Clients in [[software-company-raipur|Raipur]], Durg, Bhilai, Korba, Raigarh and other districts work with us through phone and video calls, shared demo links and remote delivery. If a project needs an on-site visit, we discuss it during scoping.</p>'
+        html: '<p>We are based in [[software-company-bilaspur|Bilaspur]]. Clients in Raipur, Durg, Bhilai, Korba, Raigarh and other districts work with us through phone and video calls, shared demo links and remote delivery. If a project needs an on-site visit, we discuss it during scoping.</p>'
       }
     ],
     faqs: [
@@ -130,63 +130,8 @@ module.exports = [
     ],
     related: [
       'software-company-bilaspur',
-      'software-company-raipur',
       'custom-software-development',
       'transport-management-software'
-    ]
-  },
-
-  {
-    slug: 'software-company-raipur',
-    title: 'Software Company for Raipur Businesses | Siddhi Softwares',
-    desc: 'Siddhi Softwares builds custom software, websites and apps for Raipur businesses. Office in Bilaspur; Raipur clients served by remote meetings and demos.',
-    h1: 'Software Development Services for Raipur Businesses',
-    crumb: 'Software Company for Raipur',
-    img: 'dashboard',
-    imgAlt: 'Illustration of a business software dashboard on a desktop screen',
-    kw: {
-      primary: 'software company in Raipur',
-      secondary: ['software development services Raipur', 'website development Raipur', 'custom software Raipur']
-    },
-    lead: 'Raipur is the state capital and a busy business centre. Siddhi Softwares is based in Bilaspur and builds software for Raipur companies, institutions and startups without requiring you to travel.',
-    service: 'Software development services',
-    sections: [
-      {
-        h2: 'Our office and how we serve Raipur',
-        html: '<p>To be clear: our office is in <b>Bilaspur</b> (Rajkishore Nagar Chowk). We do not run a separate Raipur office. We serve Raipur clients through phone calls, video meetings, screen-shared demos and remote delivery. If your project needs an on-site workshop, we agree it as part of the scope.</p>'
-      },
-      {
-        h2: 'What Raipur businesses ask us for',
-        html: '<ul><li>A [[transport-management-software|transport and logistics system]] for booking, billing and e-way bills.</li><li>A [[school-management-software|school or coaching-institute application]] with fees, attendance and results.</li><li>A [[website-development|company website or online store]] that is easy to update.</li><li>A [[mobile-app-development|mobile app]] for customers or field teams.</li><li>[[custom-software-development|Custom software]] to replace spreadsheets and manual registers.</li></ul>'
-      },
-      {
-        h2: 'Working remotely without losing control',
-        html: '<p>Remote work works when it is visible. We share a written scope, give you demo links during the build, and keep decisions in writing so your team always knows what is done and what is next. You get a working system, not a promise.</p>'
-      },
-      {
-        h2: 'Start with a conversation',
-        html: '<p>Tell us what is slowing your business down. We will tell you honestly whether a ready product, a custom build, or a smaller fix is the right answer. Use the [[~contact.html?quote=1|quotation form]] or [[~schedule.html|book a demo]].</p>'
-      }
-    ],
-    faqs: [
-      [
-        'Do you have an office in Raipur?',
-        'No. Our office is in Bilaspur. We serve Raipur clients remotely and agree visits when a project needs them.'
-      ],
-      [
-        'Can you build software for a Raipur company that has several branches?',
-        'Yes. Multi-branch reporting is a common requirement, especially in transport and education, and we plan it during scoping.'
-      ],
-      [
-        'How do meetings work?',
-        'Phone, video call and shared demo links. Written notes follow every important decision.'
-      ]
-    ],
-    related: [
-      'software-development-company-chhattisgarh',
-      'software-company-bilaspur',
-      'website-development',
-      'mobile-app-development'
     ]
   },
 
