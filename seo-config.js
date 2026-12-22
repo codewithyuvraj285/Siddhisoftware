@@ -1,5 +1,5 @@
 /* Siddhi Softwares: ONE place for all SEO settings.
-   Used by the browser (window.SEO) and by the static page builder (node seo/build-seo.js).
+   Used by the browser (window.SEO).
    - PROD_URL is the only address ever written into canonical, Open Graph, sitemap and schema URLs.
    - A site opened on any other address (GitHub Pages test, localhost, preview) is automatically set to noindex,nofollow.
    Change only the values marked "EDIT" below. */
@@ -40,11 +40,11 @@
       hours: 'Mo-Sa 10:00-19:00'
     },
     /* Real office = Bilaspur. The other places are SERVICE AREAS, never described as offices. */
-    AREAS: ['Bilaspur', 'Raipur', 'Durg', 'Bhilai', 'Korba', 'Raigarh'],
+    AREAS: ['Bilaspur'],
     STATE: 'Chhattisgarh',
     HOME: {
       title: 'Siddhi Softwares | Software Development Company in Bilaspur, Chhattisgarh',
-      desc: 'Siddhi Softwares provides custom software development, transport management software, school management software, hospital management solutions, website development and mobile application development services in Bilaspur, Raipur and across Chhattisgarh.'
+      desc: 'Siddhi Softwares provides custom software development, transport management software, school management software, hospital management solutions, website development and mobile application development services in Bilaspur and across Chhattisgarh.'
     }
   };
   SEO.host = function (h) {

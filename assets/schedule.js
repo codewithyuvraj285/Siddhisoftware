@@ -374,16 +374,10 @@
         timezone: ttz(tz),
         guests: d.guests || '',
         notes: d.message || '',
-        website: d.website,
-        id: (st.bid = st.bid || 'D-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8))
+        website: d.website
       };
       try {
-        x = await TT.send('demos', body);
-        /* timezone is optional: if the server still dislikes it, send once more without it (same id, so never twice) */
-        if (x && x.status === 422 && x.data && x.data.errors && x.data.errors.timezone) {
-          delete body.timezone;
-          x = await TT.send('demos', body);
-        }
+        x = await TT.send('demos', body); /* the same slot + details always reuse one external_id */
       } catch (err) {
         x = null;
       }
@@ -391,7 +385,7 @@
         st.apiDown = false;
         return done(d, !!(x.data && x.data.mail));
       }
-      if (x && x.status === 409) {
+      if (x && x.kind === 'conflict') {
         booked.add(new Date(st.slot).toISOString());
         st.slot = null;
         st.step = 1;
@@ -401,8 +395,10 @@
       }
       go.disabled = false;
       let why = 'We could not reach the booking server.';
-      if (x && [403, 422, 429].includes(x.status) && x.data && x.data.message) why = x.data.message;
-      else if (x && x.status >= 500) why = 'The booking server had a problem.';
+      if (x && ['invalid', 'rate'].includes(x.kind) && x.data && x.data.message) why = x.data.message;
+      else if (x && x.kind === 'unsupported') why = 'Online booking is not available right now.';
+      else if (x && x.kind === 'auth') why = 'Online booking is not available right now.';
+      else if (x && x.kind === 'server') why = 'The booking server had a problem.';
       const wa = waLink(d);
       m.innerHTML =
         esc(why) +

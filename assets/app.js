@@ -154,11 +154,9 @@
 })();
 
 /* Siddhi Softwares website. Plain HTML/CSS/JS, no build step.
-   Content comes from the backend (config.js -> API_BASE). If the backend is not reachable, demo content from assets/demo-data.js is shown. */
+   Content comes from assets/demo-data.js (frontend-only; there is no website backend). */
 (() => {
-  const CFG = window.SITE_CONFIG || {},
-    API = (CFG.API_BASE || '').replace(/\/$/, ''),
-    Q = new URLSearchParams(location.search),
+  const Q = new URLSearchParams(location.search),
     PAGE = document.body.dataset.page;
   const esc = (s) =>
     String(s == null ? '' : s).replace(
@@ -1435,7 +1433,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
                 message: fd.message,
                 website: fd.website
               });
-          if (!r.ok) throw { status: r.status, msg: r.data && r.data.message };
+          if (!r.ok) throw { status: r.status, kind: r.kind, msg: r.data && r.data.message };
           f.reset();
           m.textContent = FV('thanks', 'Thank you. We will contact you shortly.');
           clearTimeout(f._t);
@@ -1443,10 +1441,17 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
             m.textContent = '';
           }, 8000);
         } catch (x) {
+          /* the entered data stays in the form; only a confirmed server acceptance (above) shows the thank-you text */
           m.textContent =
-            x && x.msg && [403, 409, 422, 429].includes(x.status)
+            x && x.msg && ['invalid', 'conflict', 'rate'].includes(x.kind)
               ? x.msg
-              : FV('fail', 'Could not send. Please call or WhatsApp us.');
+              : x && x.kind === 'invalid'
+                ? FV('invalid', 'Please check your details and try again.')
+                : x && x.kind === 'rate'
+                  ? FV('rate', 'Too many attempts. Please try again in a few minutes.')
+                  : x && x.kind === 'unsupported'
+                    ? FV('unsupported', 'Online submission is not available right now. Please call or WhatsApp us.')
+                    : FV('fail', 'Could not send. Your details are still here: please try again, or call or WhatsApp us.');
         } finally {
           if (sb) sb.disabled = false;
         }
@@ -1475,11 +1480,12 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
     return `<nav class="sp-crumb w" aria-label="Breadcrumb"><ol>${li.map((a, i) => (i < li.length - 1 && a[1] ? `<li><a href="${a[1]}">${esc(a[0])}</a></li>` : `<li aria-current="page">${esc(a[0])}</li>`)).join('')}</ol></nav>`;
   }
   function localSeo() {
-    return `<section class="seo-local" aria-labelledby="sl-h"><div class="w"><div class="sl-head"><h2 id="sl-h">Software development services in Bilaspur</h2><p class="lead">Siddhi Softwares is a software company based in Bilaspur, Chhattisgarh. We build custom software, websites and mobile apps, and ready products for transport, schools and clinics, for businesses in Bilaspur, Raipur and across Chhattisgarh.</p></div><div class="sl-g">
+    return `<section class="seo-local" aria-labelledby="sl-h"><div class="w"><div class="sl-head"><h2 id="sl-h">Software development services in Bilaspur</h2><p class="lead">Siddhi Softwares is a software company based in Bilaspur, Chhattisgarh. We build custom software, websites and mobile apps, and ready products for transport, schools and clinics, for businesses in Bilaspur and across Chhattisgarh.</p></div><div class="sl-g">
 <article><h3>Software solutions for transport businesses</h3><p>Bookings, lorry receipts, freight, e-way bills and accounts in one system for transporters and fleet owners.</p><a href="transport-management-software/">Transport management software →</a></article>
 <article><h3>Digital solutions for schools and educational institutions</h3><p>Admissions, attendance, fees, exams and parent updates from one student record.</p><a href="school-management-software/">School management software →</a></article>
 <article><h3>Custom software for local businesses</h3><p>Applications, dashboards and integrations built around how your business actually works.</p><a href="custom-software-development/">Custom software development →</a></article>
-<article><h3>Serving businesses across Chhattisgarh</h3><p>Our office is in Bilaspur. We also work with companies in Raipur, Durg, Bhilai, Korba and Raigarh through online meetings and demos.</p><a href="software-development-company-chhattisgarh/">Software development in Chhattisgarh →</a></article></div></div></section>`;
+<article><h3>Billing software for business workflows</h3><p>Plan billing records, reports and integrations around the way your team works.</p><a href="billing-software/">Custom billing software →</a></article>
+<article><h3>Serving businesses across Chhattisgarh</h3><p>Our office is in Bilaspur. We also work with companies in businesses across Chhattisgarh through online meetings and demos.</p><a href="software-development-company-chhattisgarh/">Software development in Chhattisgarh →</a></article></div></div></section>`;
   }
   function seoFoot() {
     const L = [
@@ -1492,6 +1498,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ['custom-software-development/', 'Custom software development'],
       ['website-development/', 'Website development'],
       ['mobile-app-development/', 'Mobile app development'],
+      ['billing-software/', 'Custom billing software'],
       ['blog/', 'Blog']
     ];
     return `<div class="ft2-seo"><b>Software services</b>${L.map((a) => `<a href="${a[0]}">${a[1]}</a>`).join('')}</div>`;
@@ -1646,28 +1653,12 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/demo-data.js?v=122';
+          x.src = 'assets/demo-data.js?v=125';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });
   (async () => {
-    let down = false,
-      demoMode = false;
-    if (API) {
-      try {
-        const ac = window.AbortController ? new AbortController() : null,
-          tm = ac && setTimeout(() => ac.abort(), 8000);
-        const r = await fetch(API + '/api/public', { cache: 'no-store', signal: ac ? ac.signal : undefined });
-        clearTimeout(tm);
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.items && j.settings) db = j;
-          else down = true;
-        } else down = true;
-      } catch (e) {
-        down = true;
-      }
-    }
+    let demoMode = false;
     if (!db.items.length) {
       await loadDemo();
       db = window.DEMO || db;
@@ -1741,19 +1732,6 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       } catch (e) {
         console.warn('SEO', e);
       }
-    if (API && down) {
-      console.warn(
-        '[SIDDHI] Backend not reachable at ' + API + '. Showing demo content. Start it:  cd backend && node server.js'
-      );
-      if (/^(localhost|127\.)/.test(location.hostname)) {
-        const b = document.createElement('div');
-        b.style.cssText =
-          'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;padding:8px 14px;font:13px system-ui;text-align:center';
-        b.textContent =
-          'Backend not reachable at ' + API + ' (showing demo content). Run: cd backend && node server.js';
-        document.body.append(b);
-      }
-    }
     if (okr) {
       try {
         wire();

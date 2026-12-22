@@ -1,13 +1,11 @@
 /* Siddhi chatbot (guided, no AI service needed).
    Name, buttons, every message and all Q&A answers are editable in Admin > Settings > Chatbot.
-   Leads go to Task Tracker through assets/tasktracker.js. Full chat transcripts are only saved when an optional
-   backend (API_BASE in config.js) is configured; without it nothing but the lead itself leaves the browser. */
+   Leads go to Task Tracker through assets/tasktracker.js, only after the visitor confirms them.
+   Frontend-only: chat transcripts are not sent anywhere; nothing but the confirmed lead leaves the browser. */
 (() => {
   if (window.__skChat) return;
   window.__skChat = 1;
-  const C = window.SITE_CONFIG || {},
-    API = (C.API_BASE || '').replace(/\/$/, ''),
-    K = 'sk_chat_v1';
+  const K = 'sk_chat_v1';
   let S = { sid: '', msgs: [], step: '', lead: {} },
     queue = [],
     busy = false,
@@ -20,9 +18,12 @@
   const uid = () =>
     crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(S.sid || '')) S.sid = uid();
+  /* once the lead is sent, no name / phone / email / chat text stays in the browser */
   const save = () => {
     try {
-      localStorage[K] = JSON.stringify(S);
+      localStorage[K] = JSON.stringify(
+        S.done ? { sid: S.sid, msgs: [], step: '', lead: {}, q: [], pending: null, done: true } : S
+      );
     } catch (e) {}
   };
   const db = () => window.SITE_DB || { settings: {}, items: [] };
@@ -92,22 +93,6 @@
     }
   };
 
-  /* --- backend transcript ------------------------------------------------ */
-  function flush(extra) {
-    if (!API || !S.msgs.some((m) => m.role === 'customer') || (!queue.length && !extra)) return;
-    fetch(API + '/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        sid: S.sid,
-        page: location.href.split('#')[0].slice(0, 200),
-        messages: queue.splice(0),
-        ...(extra || {})
-      })
-    }).catch(() => {});
-  }
-
   /* --- UI ---------------------------------------------------------------- */
   const el = (t, c, x) => {
     const e = document.createElement(t);
@@ -144,9 +129,7 @@
     $('skr').setAttribute('aria-label', T('restartLabel', 'Restart chat'));
     $('ski').placeholder = T('placeholder', 'Type your message');
     $('sks').textContent = T('send', 'Send');
-    $('skn').textContent = API
-      ? T('note', 'Your messages are saved so our team can follow up.')
-      : T('noteDemo', 'Your details go to our team when you confirm them.');
+    $('skn').textContent = T('noteDemo', 'Your details go to our team when you confirm them.');
     if (!$('skp').hidden && S.msgs.length < 2) quick(menu());
   }
   window.addEventListener('sitedata', refresh);
@@ -204,7 +187,6 @@
     if (q) quick(q);
     else qr.replaceChildren();
     save();
-    flush();
   }
   /* "thinking" animation: bouncing dots + a changing caption, then the answer */
   const THINK = ['Thinking…', 'Checking our services…', 'Preparing your options…'];
@@ -363,7 +345,10 @@
     prog();
     later(msg, q);
   }
+  let sending = false;
   async function send() {
+    if (sending || S.done) return; /* never create a second lead from the same confirmation */
+    sending = true;
     const L = S.lead;
     let ok = true,
       errMsg = '';
@@ -383,14 +368,14 @@
         message: L.kind === 'callback' ? 'Call back request' : ''
       });
       ok = r.ok;
-      if (!ok && (r.status === 422 || r.status === 429) && r.data && r.data.message) errMsg = r.data.message;
+      if (!ok && (r.kind === 'invalid' || r.kind === 'rate') && r.data && r.data.message) errMsg = r.data.message;
     } catch (e) {
       ok = false;
     }
+    sending = false;
     S.step = '';
     S.done = ok;
     prog();
-    flush({ name: L.name, phone: L.phone, email: L.email || '' });
     save();
     const v = vars();
     later(
@@ -490,7 +475,7 @@
           ['Yes, send it', 'Start over']
         );
       case 'confirm':
-        if (/^yes|send|ok|confirm/i.test(t)) return send();
+        if (/^\s*(yes|yeah|yep|ok|okay|sure|confirm|send)\b/i.test(t)) return send();
         S.step = '';
         return user(t);
     }
@@ -580,7 +565,6 @@
     qr.replaceChildren();
     save();
     inp.value = '';
-    flush();
     if (eq(t, VIEW_ALL) && !S.step)
       return later('All industries we work with. Tap yours:', [...indAll(), 'Plan my project']);
     if (S.step) return step(t);
