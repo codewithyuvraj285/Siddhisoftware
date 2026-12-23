@@ -1,13 +1,11 @@
 /* Siddhi chatbot (guided, no AI service needed).
    Name, buttons, every message and all Q&A answers are editable in Admin > Settings > Chatbot.
-   Leads go to Task Tracker through assets/tasktracker.js. Full chat transcripts are only saved when an optional
-   backend (API_BASE in config.js) is configured; without it nothing but the lead itself leaves the browser. */
+   Leads go to Task Tracker through assets/js/tasktracker.js, only after the visitor confirms them.
+   Frontend-only: chat transcripts are not sent anywhere; nothing but the confirmed lead leaves the browser. */
 (() => {
   if (window.__skChat) return;
   window.__skChat = 1;
-  const C = window.SITE_CONFIG || {},
-    API = (C.API_BASE || '').replace(/\/$/, ''),
-    K = 'sk_chat_v1';
+  const K = 'sk_chat_v1';
   let S = { sid: '', msgs: [], step: '', lead: {} },
     queue = [],
     busy = false,
@@ -20,9 +18,12 @@
   const uid = () =>
     crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(S.sid || '')) S.sid = uid();
+  /* once the lead is sent, no name / phone / email / chat text stays in the browser */
   const save = () => {
     try {
-      localStorage[K] = JSON.stringify(S);
+      localStorage[K] = JSON.stringify(
+        S.done ? { sid: S.sid, msgs: [], step: '', lead: {}, q: [], pending: null, done: true } : S
+      );
     } catch (e) {}
   };
   const db = () => window.SITE_DB || { settings: {}, items: [] };
@@ -92,22 +93,6 @@
     }
   };
 
-  /* --- backend transcript ------------------------------------------------ */
-  function flush(extra) {
-    if (!API || !S.msgs.some((m) => m.role === 'customer') || (!queue.length && !extra)) return;
-    fetch(API + '/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        sid: S.sid,
-        page: location.href.split('#')[0].slice(0, 200),
-        messages: queue.splice(0),
-        ...(extra || {})
-      })
-    }).catch(() => {});
-  }
-
   /* --- UI ---------------------------------------------------------------- */
   const el = (t, c, x) => {
     const e = document.createElement(t);
@@ -116,8 +101,8 @@
     return e;
   };
   const root = el('div', 'skc-root');
-  root.innerHTML = `<button class="skc-btn" id="skb" aria-label="Chat"><img src="assets/logo.png" alt="" width="44" height="38"><span class="skc-dot" id="skd" aria-hidden="true"></span></button>
-<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><span class="skc-logo"><img id="ski2" src="assets/logo.png" alt="Siddhi Softwares" width="40" height="35"></span><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skr" class="skc-rs" type="button" aria-label="Restart chat" title="Restart chat"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Restart</span></button><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
+  root.innerHTML = `<button class="skc-btn" id="skb" aria-label="Chat"><img src="assets/img/brand/logo.png" alt="" width="44" height="38"><span class="skc-dot" id="skd" aria-hidden="true"></span></button>
+<section class="skc" id="skp" role="dialog" aria-label="Chat" hidden><header><span class="skc-logo"><img id="ski2" src="assets/img/brand/logo.png" alt="Siddhi Softwares" width="40" height="35"></span><div><b id="sknm">Siddhi Assistant</b><small id="sksb">Ask about services, pricing or support</small></div><button id="skr" class="skc-rs" type="button" aria-label="Restart chat" title="Restart chat"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Restart</span></button><button id="skx" aria-label="Close chat">✕</button></header><div class="skc-log" id="skl" aria-live="polite"></div><div class="skc-qr" id="skq"></div><form id="skf"><input id="ski" maxlength="300" placeholder="Type your message" autocomplete="off" aria-label="Message"><button id="sks">Send</button></form><p class="skc-note" id="skn"></p></section>`;
   document.body.append(root);
   const $ = (id) => document.getElementById(id),
     log = $('skl'),
@@ -133,7 +118,7 @@
       $('skb').hidden = false;
       return;
     }
-    const icon = s.chatIcon || 'assets/logo.png';
+    const icon = s.chatIcon || 'assets/img/brand/logo.png';
     root.querySelectorAll('#skb img,#ski2').forEach((i) => (i.src = icon));
     root.style.setProperty('--skicon', 'url("' + new URL(icon, location.href).href.replace(/["\\]/g, '') + '")');
     $('skb').setAttribute('aria-label', T('chatLabel', 'Chat'));
@@ -144,9 +129,7 @@
     $('skr').setAttribute('aria-label', T('restartLabel', 'Restart chat'));
     $('ski').placeholder = T('placeholder', 'Type your message');
     $('sks').textContent = T('send', 'Send');
-    $('skn').textContent = API
-      ? T('note', 'Your messages are saved so our team can follow up.')
-      : T('noteDemo', 'Your details go to our team when you confirm them.');
+    $('skn').textContent = T('noteDemo', 'Your details go to our team when you confirm them.');
     if (!$('skp').hidden && S.msgs.length < 2) quick(menu());
   }
   window.addEventListener('sitedata', refresh);
@@ -204,7 +187,6 @@
     if (q) quick(q);
     else qr.replaceChildren();
     save();
-    flush();
   }
   /* "thinking" animation: bouncing dots + a changing caption, then the answer */
   const THINK = ['Thinking…', 'Checking our services…', 'Preparing your options…'];
@@ -363,7 +345,10 @@
     prog();
     later(msg, q);
   }
+  let sending = false;
   async function send() {
+    if (sending || S.done) return; /* never create a second lead from the same confirmation */
+    sending = true;
     const L = S.lead;
     let ok = true,
       errMsg = '';
@@ -383,14 +368,14 @@
         message: L.kind === 'callback' ? 'Call back request' : ''
       });
       ok = r.ok;
-      if (!ok && (r.status === 422 || r.status === 429) && r.data && r.data.message) errMsg = r.data.message;
+      if (!ok && (r.kind === 'invalid' || r.kind === 'rate') && r.data && r.data.message) errMsg = r.data.message;
     } catch (e) {
       ok = false;
     }
+    sending = false;
     S.step = '';
     S.done = ok;
     prog();
-    flush({ name: L.name, phone: L.phone, email: L.email || '' });
     save();
     const v = vars();
     later(
@@ -490,7 +475,7 @@
           ['Yes, send it', 'Start over']
         );
       case 'confirm':
-        if (/^yes|send|ok|confirm/i.test(t)) return send();
+        if (/^\s*(yes|yeah|yep|ok|okay|sure|confirm|send)\b/i.test(t)) return send();
         S.step = '';
         return user(t);
     }
@@ -580,7 +565,6 @@
     qr.replaceChildren();
     save();
     inp.value = '';
-    flush();
     if (eq(t, VIEW_ALL) && !S.step)
       return later('All industries we work with. Tap yours:', [...indAll(), 'Plan my project']);
     if (S.step) return step(t);

@@ -154,11 +154,9 @@
 })();
 
 /* Siddhi Softwares website. Plain HTML/CSS/JS, no build step.
-   Content comes from the backend (config.js -> API_BASE). If the backend is not reachable, demo content from assets/demo-data.js is shown. */
+   Content comes from assets/js/content.js (frontend-only; there is no website backend). */
 (() => {
-  const CFG = window.SITE_CONFIG || {},
-    API = (CFG.API_BASE || '').replace(/\/$/, ''),
-    Q = new URLSearchParams(location.search),
+  const Q = new URLSearchParams(location.search),
     PAGE = document.body.dataset.page;
   const esc = (s) =>
     String(s == null ? '' : s).replace(
@@ -239,7 +237,7 @@
     lst = (t) => `list.html?t=${t}`;
   const SV = (k, d) => esc((db.settings && db.settings[k]) || d),
     LOGO = () => {
-      const l = String((db.settings && db.settings.logo) || 'assets/logo.png');
+      const l = String((db.settings && db.settings.logo) || 'assets/img/brand/logo.png');
       return esc(l.replace(/^\/assets\//, 'assets/'));
     };
   const lines = (t) =>
@@ -320,7 +318,7 @@
   const fab = (s) => {
     if (s.showFab === false) return '';
     const wa = String(s.whatsapp || s.phone || '').replace(/\D/g, '');
-    return `<div class="fab"><a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="${esc(s.waIcon || 'assets/img/icon-whatsapp.png')}" alt=""></a><a class="ml" href="mailto:${esc(s.email)}" aria-label="Email" title="${esc(s.email)}"><img src="${esc(s.mailIcon || 'assets/img/icon-gmail.png')}" alt=""></a></div>`;
+    return `<div class="fab"><a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="${esc(s.waIcon || 'assets/img/brand/icon-whatsapp.png')}" alt=""></a><a class="ml" href="mailto:${esc(s.email)}" aria-label="Email" title="${esc(s.email)}"><img src="${esc(s.mailIcon || 'assets/img/brand/icon-gmail.png')}" alt=""></a></div>`;
   };
   const HX0 = [
     {
@@ -394,12 +392,12 @@
               ['Little Kids World', 'little-kids-world'],
               ['NTPC', 'ntpc'],
               ["St. Xavier's", 'st-xaviers']
-            ].map((a) => ({ n: a[0], s: 'assets/clients/' + a[1] + '.png' }))
+            ].map((a) => ({ n: a[0], s: 'assets/img/clients/' + a[1] + '.png' }))
       )
         .map((c) => `<img src="${esc(c.s)}" alt="${esc(c.n)}">`)
         .join(''),
       TK = tk + tk + tk + tk;
-    return `<section id="heroRunway" aria-label="Siddhi Softwares"><div class="stage" id="heroStage"><div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><canvas id="threads" aria-hidden="true"></canvas><div class="wash" id="wash"></div><div class="layer sig" id="sigLayer"><div class="logoTravel" id="logoTravel"><img class="lt-tri" src="assets/logo.png" alt="" width="600" height="515" decoding="async"><img class="lt-word" src="assets/img/siddhi-orange-wordmark.png" alt="Siddhi Softwares" width="1100" height="379" decoding="async"></div><div class="copy" id="heroCopy"><p class="eyebrow"><span class="hi" lang="hi">(सिद्धि)</span></p><h1 class="rot" aria-label="We build web apps, mobile apps, IoT solutions, SaaS platforms, portals and brand identities"><span>We build</span> <b id="rotW" data-w="Web apps|Mobile apps|IoT solutions|SaaS platforms|Portals &amp; websites|Brand identities">Web apps</b></h1><p class="lede"><span lang="hi">सिद्धि</span> means accomplishment. We turn your business idea into working software: custom web apps, mobile apps and ready business solutions, designed, built and supported by one team. Tell us the problem, we will build the solution.</p><a class="btn-ghost" href="contact.html">Start a project</a></div><div class="ticker" id="heroTicker" aria-hidden="true"><div class="tk-track" id="clientTrack">${TK}</div></div><div class="scroll-cue" id="scrollCue"><span>Scroll to explore · Why Siddhi</span><i></i></div></div><div class="layer board" id="boardLayer"><svg class="cross" id="cross" aria-hidden="true"><line id="cN"/><line id="cS"/><line id="cW"/><line id="cE"/></svg><div class="tex tl" aria-hidden="true"><svg viewBox="0 0 150 100" fill="none" stroke="rgba(29,18,64,.55)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="144" height="88" rx="6" stroke="rgba(109,61,240,.45)"/><path d="M3 22h144" stroke="rgba(109,61,240,.45)"/><circle cx="13" cy="14" r="2.2" fill="#6d3df0" stroke="none"/><circle cx="21" cy="14" r="2.2" fill="rgba(109,61,240,.5)" stroke="none"/><circle cx="29" cy="14" r="2.2" fill="rgba(109,61,240,.3)" stroke="none"/><path d="M46 46l-12 12 12 12M104 46l12 12-12 12" stroke="#6d3df0"/><path d="M80 40l-10 36" stroke-dasharray="3 5"/></svg></div><div class="tex tr" aria-hidden="true"><div class="lab"><i class="gd"></i> Project Feed</div><svg viewBox="0 0 150 56" fill="none" style="margin-top:10px"><path d="M2 36 C16 36 20 15 32 16 C46 17 48 42 62 43 C76 44 80 23 94 25 C108 27 110 40 124 34 C134 30 140 21 147 17" stroke="#6d3df0" stroke-width="1.6" stroke-linecap="round"/><circle cx="147" cy="17" r="3" fill="#6d3df0"/></svg></div><div class="tex bl" aria-hidden="true"><div class="lab"><i class="gd"></i> Live Devices</div><div class="big" data-count="8">0</div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:62px"></span><span class="k">Gate</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:50px"></span><span class="k">Pump</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:68px"></span><span class="k">Plant</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:42px"></span><span class="k">Truck</span></div></div><div class="tex br" aria-hidden="true"><div class="lab">API Requests / day</div><div class="big" data-count="2412830">0</div><svg viewBox="0 0 150 92" style="margin-top:10px" id="scanArt"></svg></div><div class="qtitle tl"><div class="t">Web<br>Apps</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle tr"><div class="t">Mobile<br>Apps</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle bl"><div class="t">IoT<br>Solutions</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle br"><div class="t">SaaS &amp;<br>APIs</div><div class="m"><em>›</em> Tap to explore</div></div><div class="hub" id="hub" role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg class="hring" viewBox="0 0 100 100" aria-hidden="true"><circle class="ht" cx="50" cy="50" r="48"/><circle class="hp" id="hubRing" cx="50" cy="50" r="48"/></svg><span class="dot"></span><img class="hubmark" src="assets/logo.png" alt="" width="600" height="515"></div><a class="qbtn tl" href="detail.html?t=service&s=web-application-development" tabindex="-1" aria-label="Explore Web Applications"></a><a class="qbtn tr" href="detail.html?t=service&s=mobile-application-development" tabindex="-1" aria-label="Explore Mobile Applications"></a><a class="qbtn bl" href="detail.html?t=service&s=iot-application-developments" tabindex="-1" aria-label="Explore IoT Applications"></a><a class="qbtn br" href="detail.html?t=service&s=saas-services" tabindex="-1" aria-label="Explore SaaS Services"></a></div></div></section>`;
+    return `<section id="heroRunway" aria-label="Siddhi Softwares"><div class="stage" id="heroStage"><div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><canvas id="threads" aria-hidden="true"></canvas><div class="wash" id="wash"></div><div class="layer sig" id="sigLayer"><div class="logoTravel" id="logoTravel"><img class="lt-tri" src="assets/img/brand/logo.png" alt="" width="600" height="515" decoding="async"><img class="lt-word" src="assets/img/brand/siddhi-orange-wordmark.png" alt="Siddhi Softwares" width="1100" height="379" decoding="async"></div><div class="copy" id="heroCopy"><p class="eyebrow"><span class="hi" lang="hi">(सिद्धि)</span></p><h1 class="rot" aria-label="We build web apps, mobile apps, IoT solutions, SaaS platforms, portals and brand identities"><span>We build</span> <b id="rotW" data-w="Web apps|Mobile apps|IoT solutions|SaaS platforms|Portals &amp; websites|Brand identities">Web apps</b></h1><p class="lede"><span lang="hi">सिद्धि</span> means accomplishment. We turn your business idea into working software: custom web apps, mobile apps and ready business solutions, designed, built and supported by one team. Tell us the problem, we will build the solution.</p><a class="btn-ghost" href="contact.html">Start a project</a></div><div class="ticker" id="heroTicker" aria-hidden="true"><div class="tk-track" id="clientTrack">${TK}</div></div><div class="scroll-cue" id="scrollCue"><span>Scroll to explore · Why Siddhi</span><i></i></div></div><div class="layer board" id="boardLayer"><svg class="cross" id="cross" aria-hidden="true"><line id="cN"/><line id="cS"/><line id="cW"/><line id="cE"/></svg><div class="tex tl" aria-hidden="true"><svg viewBox="0 0 150 100" fill="none" stroke="rgba(29,18,64,.55)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="144" height="88" rx="6" stroke="rgba(109,61,240,.45)"/><path d="M3 22h144" stroke="rgba(109,61,240,.45)"/><circle cx="13" cy="14" r="2.2" fill="#6d3df0" stroke="none"/><circle cx="21" cy="14" r="2.2" fill="rgba(109,61,240,.5)" stroke="none"/><circle cx="29" cy="14" r="2.2" fill="rgba(109,61,240,.3)" stroke="none"/><path d="M46 46l-12 12 12 12M104 46l12 12-12 12" stroke="#6d3df0"/><path d="M80 40l-10 36" stroke-dasharray="3 5"/></svg></div><div class="tex tr" aria-hidden="true"><div class="lab"><i class="gd"></i> Project Feed</div><svg viewBox="0 0 150 56" fill="none" style="margin-top:10px"><path d="M2 36 C16 36 20 15 32 16 C46 17 48 42 62 43 C76 44 80 23 94 25 C108 27 110 40 124 34 C134 30 140 21 147 17" stroke="#6d3df0" stroke-width="1.6" stroke-linecap="round"/><circle cx="147" cy="17" r="3" fill="#6d3df0"/></svg></div><div class="tex bl" aria-hidden="true"><div class="lab"><i class="gd"></i> Live Devices</div><div class="big" data-count="8">0</div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:62px"></span><span class="k">Gate</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:50px"></span><span class="k">Pump</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:68px"></span><span class="k">Plant</span></div><div class="leadrow"><span class="o"></span><span class="bar" style="max-width:42px"></span><span class="k">Truck</span></div></div><div class="tex br" aria-hidden="true"><div class="lab">API Requests / day</div><div class="big" data-count="2412830">0</div><svg viewBox="0 0 150 92" style="margin-top:10px" id="scanArt"></svg></div><div class="qtitle tl"><div class="t">Web<br>Apps</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle tr"><div class="t">Mobile<br>Apps</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle bl"><div class="t">IoT<br>Solutions</div><div class="m"><em>›</em> Tap to explore</div></div><div class="qtitle br"><div class="t">SaaS &amp;<br>APIs</div><div class="m"><em>›</em> Tap to explore</div></div><div class="hub" id="hub" role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg class="hring" viewBox="0 0 100 100" aria-hidden="true"><circle class="ht" cx="50" cy="50" r="48"/><circle class="hp" id="hubRing" cx="50" cy="50" r="48"/></svg><span class="dot"></span><img class="hubmark" src="assets/img/brand/logo.png" alt="" width="600" height="515"></div><a class="qbtn tl" href="detail.html?t=service&s=web-application-development" tabindex="-1" aria-label="Explore Web Applications"></a><a class="qbtn tr" href="detail.html?t=service&s=mobile-application-development" tabindex="-1" aria-label="Explore Mobile Applications"></a><a class="qbtn bl" href="detail.html?t=service&s=iot-application-developments" tabindex="-1" aria-label="Explore IoT Applications"></a><a class="qbtn br" href="detail.html?t=service&s=saas-services" tabindex="-1" aria-label="Explore SaaS Services"></a></div></div></section>`;
   }
   function heroX() {
     const s = db.settings;
@@ -452,7 +450,7 @@
     return `${s.announcement ? `<div class="ann">${esc(s.announcement)}</div>` : ''}<header class="hd"><div class="w hin"><a class="logo" href="index.html"><img src="${LOGO()}" alt="" width="53" height="46"><span class="brand-text">${esc(s.brand)}</span></a>
 <nav class="nav" id="nav" aria-label="Main">${navOn('product') ? dd('product') : ''}${navOn('service') ? dd('service') : ''}${navOn('solution') ? dd('solution') : ''}${navOn('industry') ? dd('industry') : ''}<a href="${lst('casestudy')}">${SV('navCase', 'Case studies')}</a><a href="${lst('post')}">${SV('navInsights', 'Insights')}</a><a href="detail.html?t=page&s=about">${SV('navAbout', 'About')}</a><a href="${lst('job')}">${SV('navCareers', 'Careers')}</a><a class="mdemo" href="schedule.html">${SV('navDemo', 'Schedule Demo')}</a><a class="mdemo" href="contact.html?quote=1">${SV('navQuote', 'Quotation')}</a></nav>
 <div class="tools"><button class="ibtn" id="th" aria-label="${TV('darkMode', 'Dark mode')}">☾</button><a class="btn sm ghost tdemo" href="schedule.html">${SV('navDemo', 'Schedule Demo')}</a><a class="btn sm" href="contact.html?quote=1">${SV('navQuote', 'Quotation')}</a><button class="ibtn burger" id="bg" aria-label="${TV('menu', 'Menu')}">☰</button></div></div></header>
-<main>${crumbs()}${inner}${PAGE === 'home' ? localSeo() : ''}</main>
+<main>${inner}${PAGE === 'home' ? localSeo() : ''}</main>
 <section class="cta" ${secOn('cta') ? '' : 'hidden'}><div class="w"><h2>${SV('ctaTitle', "Have an idea? Let's build it together.")}</h2><p>${SV('ctaSub', 'Tell us what you need. We reply within one working day.')}</p><div class="acts" style="justify-content:center;margin-top:0"><a class="btn" href="contact.html?quote=1">${SV('ctaButton', 'Get a free quote')}</a><a class="btn ghost cdemo" href="schedule.html">${SV('ctaDemo', 'Schedule a demo')}</a></div></div></section>
 <footer class="ft2">
 <div class="w ft2-grid"><div class="ft2-brand"><a class="ft2-logo" href="index.html"><img src="${LOGO()}" alt="" width="53" height="46"><b>${esc(s.brand)}</b></a><p>${esc(s.tagline || s.aboutText || '')}</p><div class="ft2-soc">${soc}</div></div>
@@ -548,15 +546,15 @@ ${fab(s)}`;
     location: ['Location', 'Locations']
   };
   const FALLIMG = {
-    job: 'assets/img/p/team-api.jpg',
-    page: 'assets/img/p/team-eng.jpg',
-    location: 'assets/img/p/team-eng.jpg',
-    service: 'assets/img/p/team-eng.jpg',
-    solution: 'assets/img/p/team-eng.jpg',
-    industry: 'assets/img/p/team-eng.jpg',
-    post: 'assets/img/p/team-eng.jpg',
-    product: 'assets/img/p/team-eng.jpg',
-    casestudy: 'assets/img/p/team-eng.jpg'
+    job: 'assets/img/photos/team-api.jpg',
+    page: 'assets/img/photos/team-eng.jpg',
+    location: 'assets/img/photos/team-eng.jpg',
+    service: 'assets/img/photos/team-eng.jpg',
+    solution: 'assets/img/photos/team-eng.jpg',
+    industry: 'assets/img/photos/team-eng.jpg',
+    post: 'assets/img/photos/team-eng.jpg',
+    product: 'assets/img/photos/team-eng.jpg',
+    casestudy: 'assets/img/photos/team-eng.jpg'
   };
   const ICN = ['users', 'doc', 'bolt', 'chart', 'link', 'cal', 'gauge', 'check'];
   const DEFS = [
@@ -1159,7 +1157,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
         TX('contactCrumb', 'Contact'),
         q ? TX('contactQuoteTitle', 'Get a free quote') : TX('contactTitle', 'Contact us'),
         TX('contactIntro', 'Tell us what you want to build. We reply within one working day.'),
-        SV('contactImage', 'assets/img/p/team-api.jpg'),
+        SV('contactImage', 'assets/img/photos/team-api.jpg'),
         [
           [SV('hours', 'Mon-Sat'), 'cal'],
           [TX('whatsappChip', 'WhatsApp'), 'chat']
@@ -1174,7 +1172,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
         TX('schedCrumb', 'Schedule'),
         TX('schedTitle', 'Schedule a Demo'),
         TX('schedIntro', 'Pick a time that suits you. We show the software live and answer your questions.'),
-        SV('scheduleImage', 'assets/img/p/ill-dash.jpg'),
+        SV('scheduleImage', 'assets/img/photos/ill-dash.jpg'),
         [
           [TX('schedChip1', '30 min call'), 'cal'],
           [TX('schedChip2', 'Free'), 'check']
@@ -1435,7 +1433,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
                 message: fd.message,
                 website: fd.website
               });
-          if (!r.ok) throw { status: r.status, msg: r.data && r.data.message };
+          if (!r.ok) throw { status: r.status, kind: r.kind, msg: r.data && r.data.message };
           f.reset();
           m.textContent = FV('thanks', 'Thank you. We will contact you shortly.');
           clearTimeout(f._t);
@@ -1443,10 +1441,17 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
             m.textContent = '';
           }, 8000);
         } catch (x) {
+          /* the entered data stays in the form; only a confirmed server acceptance (above) shows the thank-you text */
           m.textContent =
-            x && x.msg && [403, 409, 422, 429].includes(x.status)
+            x && x.msg && ['invalid', 'conflict', 'rate'].includes(x.kind)
               ? x.msg
-              : FV('fail', 'Could not send. Please call or WhatsApp us.');
+              : x && x.kind === 'invalid'
+                ? FV('invalid', 'Please check your details and try again.')
+                : x && x.kind === 'rate'
+                  ? FV('rate', 'Too many attempts. Please try again in a few minutes.')
+                  : x && x.kind === 'unsupported'
+                    ? FV('unsupported', 'Online submission is not available right now. Please call or WhatsApp us.')
+                    : FV('fail', 'Could not send. Your details are still here: please try again, or call or WhatsApp us.');
         } finally {
           if (sb) sb.disabled = false;
         }
@@ -1462,24 +1467,13 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
     job: 'Careers',
     location: 'Locations'
   };
-  function crumbs() {
-    if (PAGE !== 'detail' && PAGE !== 'list') return '';
-    const t = Q.get('t'),
-      lb = TYPE_LBL[t];
-    if (!lb && PAGE === 'list') return '';
-    const it = PAGE === 'detail' ? db.items.find((x) => x.type === t && x.slug === Q.get('s')) : null,
-      li = [['Home', 'index.html']];
-    if (lb) li.push([lb, 'list.html?t=' + t]);
-    if (it) li.push([it.title, '']);
-    else if (PAGE === 'list' && li.length > 1) li[li.length - 1][1] = '';
-    return `<nav class="sp-crumb w" aria-label="Breadcrumb"><ol>${li.map((a, i) => (i < li.length - 1 && a[1] ? `<li><a href="${a[1]}">${esc(a[0])}</a></li>` : `<li aria-current="page">${esc(a[0])}</li>`)).join('')}</ol></nav>`;
-  }
   function localSeo() {
-    return `<section class="seo-local" aria-labelledby="sl-h"><div class="w"><div class="sl-head"><h2 id="sl-h">Software development services in Bilaspur</h2><p class="lead">Siddhi Softwares is a software company based in Bilaspur, Chhattisgarh. We build custom software, websites and mobile apps, and ready products for transport, schools and clinics, for businesses in Bilaspur, Raipur and across Chhattisgarh.</p></div><div class="sl-g">
+    return `<section class="seo-local" aria-labelledby="sl-h"><div class="w"><div class="sl-head"><h2 id="sl-h">Software development services in Bilaspur</h2><p class="lead">Siddhi Softwares is a software company based in Bilaspur, Chhattisgarh. We build custom software, websites and mobile apps, and ready products for transport, schools and clinics, for businesses in Bilaspur and across Chhattisgarh.</p></div><div class="sl-g">
 <article><h3>Software solutions for transport businesses</h3><p>Bookings, lorry receipts, freight, e-way bills and accounts in one system for transporters and fleet owners.</p><a href="transport-management-software/">Transport management software →</a></article>
 <article><h3>Digital solutions for schools and educational institutions</h3><p>Admissions, attendance, fees, exams and parent updates from one student record.</p><a href="school-management-software/">School management software →</a></article>
 <article><h3>Custom software for local businesses</h3><p>Applications, dashboards and integrations built around how your business actually works.</p><a href="custom-software-development/">Custom software development →</a></article>
-<article><h3>Serving businesses across Chhattisgarh</h3><p>Our office is in Bilaspur. We also work with companies in Raipur, Durg, Bhilai, Korba and Raigarh through online meetings and demos.</p><a href="software-development-company-chhattisgarh/">Software development in Chhattisgarh →</a></article></div></div></section>`;
+<article><h3>Billing software for business workflows</h3><p>Plan billing records, reports and integrations around the way your team works.</p><a href="billing-software/">Custom billing software →</a></article>
+<article><h3>Serving businesses across Chhattisgarh</h3><p>Our office is in Bilaspur. We also work with companies in businesses across Chhattisgarh through online meetings and demos.</p><a href="software-development-company-chhattisgarh/">Software development in Chhattisgarh →</a></article></div></div></section>`;
   }
   function seoFoot() {
     const L = [
@@ -1492,6 +1486,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ['custom-software-development/', 'Custom software development'],
       ['website-development/', 'Website development'],
       ['mobile-app-development/', 'Mobile app development'],
+      ['billing-software/', 'Custom billing software'],
       ['blog/', 'Blog']
     ];
     return `<div class="ft2-seo"><b>Software services</b>${L.map((a) => `<a href="${a[0]}">${a[1]}</a>`).join('')}</div>`;
@@ -1530,7 +1525,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
     };
     const desc = PAGE === 'home' ? S.HOME.desc : (it && (it.seoDesc || it.excerpt)) || s.defaultDesc || '',
       kw = (it && it.keywords) || s.keywords || '',
-      im = abs((it && it.image) || s.ogImage || 'assets/logo.png');
+      im = abs((it && it.image) || s.ogImage || 'assets/img/brand/logo.png');
     meta('description', desc);
     meta('keywords', kw);
     if (it && it.noindex && live) meta('robots', 'noindex,nofollow');
@@ -1579,7 +1574,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
             '@type': 'Organization',
             '@id': S.orgId(),
             name: s.brand,
-            logo: { '@type': 'ImageObject', url: abs('assets/logo.png') }
+            logo: { '@type': 'ImageObject', url: abs('assets/img/brand/logo.png') }
           },
           mainEntityOfPage: { '@type': 'WebPage', '@id': can }
         };
@@ -1646,28 +1641,12 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/demo-data.js?v=122';
+          x.src = 'assets/js/content.js?v=129';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });
   (async () => {
-    let down = false,
-      demoMode = false;
-    if (API) {
-      try {
-        const ac = window.AbortController ? new AbortController() : null,
-          tm = ac && setTimeout(() => ac.abort(), 8000);
-        const r = await fetch(API + '/api/public', { cache: 'no-store', signal: ac ? ac.signal : undefined });
-        clearTimeout(tm);
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.items && j.settings) db = j;
-          else down = true;
-        } else down = true;
-      } catch (e) {
-        down = true;
-      }
-    }
+    let demoMode = false;
     if (!db.items.length) {
       await loadDemo();
       db = window.DEMO || db;
@@ -1706,14 +1685,6 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
             )
               i.video = 'https://youtu.be/' + id;
       } catch (e) {}
-    /* page-content patches already live in the backend database; only the no-backend demo needs them here */
-    if (demoMode)
-      try {
-        if (window.CX77) CX77.apply(db.items);
-        if (window.CX78) CX78.apply(db.items);
-      } catch (e) {
-        console.error('[SIDDHI] extras failed', e);
-      }
     window.SITE_DB = db;
     window.SITE_TX = TX;
     applyTexts();
@@ -1741,19 +1712,6 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       } catch (e) {
         console.warn('SEO', e);
       }
-    if (API && down) {
-      console.warn(
-        '[SIDDHI] Backend not reachable at ' + API + '. Showing demo content. Start it:  cd backend && node server.js'
-      );
-      if (/^(localhost|127\.)/.test(location.hostname)) {
-        const b = document.createElement('div');
-        b.style.cssText =
-          'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;padding:8px 14px;font:13px system-ui;text-align:center';
-        b.textContent =
-          'Backend not reachable at ' + API + ' (showing demo content). Run: cd backend && node server.js';
-        document.body.append(b);
-      }
-    }
     if (okr) {
       try {
         wire();

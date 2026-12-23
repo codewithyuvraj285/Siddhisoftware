@@ -1,6 +1,9 @@
 # ===== SEO / canonical hosting rules (Apache / cPanel). Active only for the production domain. =====
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Retire the old Raipur-targeted landing page and consolidate signals to the statewide service page.
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteRule ^software-company-raipur/?$ https://siddhisoftwares.com/software-development-company-chhattisgarh/ [R=301,L]
 # 1) http -> https  2) www -> non-www  (one canonical address: https://siddhisoftwares.com)
 RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
 RewriteCond %{HTTPS} off
@@ -32,4 +35,13 @@ DirectoryIndex index.html
 <IfModule mod_headers.c>
   # CSS/JS files carry ?v=NN in the page, so a new version is fetched automatically
   <FilesMatch "\.(jpg|png|webp|svg|mp4)$">Header set Cache-Control "public, max-age=2592000"</FilesMatch>
+</IfModule>
+
+# Security headers for static hosting
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(html)$">Header set Cache-Control "public, max-age=0, must-revalidate"</FilesMatch>
+  <FilesMatch "\.(css|js)$">Header set Cache-Control "public, max-age=604800"</FilesMatch>
 </IfModule>

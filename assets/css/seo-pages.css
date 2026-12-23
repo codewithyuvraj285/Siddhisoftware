@@ -1,26 +1,4 @@
 /* Styles for the static SEO pages (landing pages, articles). Uses the same colours and fonts as style.css. */
-.sp-crumb {
-  padding-top: 18px;
-  font-size: 14px;
-  color: var(--mut);
-}
-.sp-crumb ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.sp-crumb li + li:before {
-  content: '›';
-  margin-right: 6px;
-}
-.sp-crumb a {
-  text-decoration: none;
-  color: var(--ambd);
-  font-weight: 600;
-}
 .sp-hero {
   padding: 26px 0 40px;
 }
@@ -214,7 +192,7 @@
     padding-top: 14px;
   }
 }
-/* Home page: local services block and footer link row (rendered by assets/app.js) */
+/* Home page: local services block and footer link row (rendered by assets/js/app.js) */
 .seo-local {
   padding: 56px 0;
 }

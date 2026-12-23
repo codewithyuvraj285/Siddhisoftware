@@ -7679,7 +7679,7 @@ html body .hd .logo .brand-text {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #fff var(--skicon, url(../logo.png)) center/72% no-repeat;
+  background: #fff var(--skicon, url(../img/brand/logo.png)) center/72% no-repeat;
   border: 1.5px solid var(--amb);
 }
 .skc-m.bot.typing::before {
