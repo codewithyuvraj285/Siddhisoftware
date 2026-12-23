@@ -1641,7 +1641,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/js/content.js?v=129';
+          x.src = 'assets/js/content.js?v=130';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });

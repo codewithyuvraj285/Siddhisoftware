@@ -15,6 +15,7 @@
    Payload = the documented Task Tracker lead contract:
      external_id, type (lead|demo), source (contact form|chatbot|schedule demo), name, phone, email, service,
      budget, message, created_at, meeting_start, meeting_end (UTC), customer_timezone
+   form (required by the server: contact|quote|chatbot|demo|application),
    plus two compatibility aliases for the existing public route: id (= external_id) and slot (= meeting_start).
 
    Reliability: 15 s timeout, one retry on network/5xx with the SAME external_id, one background retry after 429,
@@ -142,7 +143,7 @@
       );
     }
     var idn = identity('L', [source, name, phone, email, service, budget, msg]);
-    var p = { external_id: idn.id, id: idn.id, type: 'lead', source: source, name: name, phone: phone, created_at: idn.created };
+    var p = { form: b.form === 'quote' || b.form === 'chatbot' ? b.form : 'contact', external_id: idn.id, id: idn.id, type: 'lead', source: source, name: name, phone: phone, created_at: idn.created };
     if (email) p.email = email;
     if (service) p.service = service;
     if (budget) p.budget = budget;
@@ -171,6 +172,7 @@
     var service = clean(b.service, 140);
     var idn = identity('D', ['schedule demo', name, phone, email, service, s.toISOString()]);
     var p = {
+      form: 'demo',
       external_id: idn.id,
       id: idn.id,
       type: 'demo',
@@ -198,7 +200,7 @@
     var job = clean(b.job_title, 150),
       msg = clean(b.message, 2000);
     var idn = identity('J', ['application', name, phone, email, job, msg]);
-    var p = { external_id: idn.id, id: idn.id, type: 'application', source: 'careers', name: name, phone: phone, created_at: idn.created };
+    var p = { form: 'application', external_id: idn.id, id: idn.id, type: 'application', source: 'careers', name: name, phone: phone, created_at: idn.created };
     if (email) p.email = email;
     if (job) p.job_title = job;
     if (clean(b.job_slug, 120)) p.job_slug = clean(b.job_slug, 120);
