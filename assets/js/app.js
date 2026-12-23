@@ -600,6 +600,19 @@ ${fab(s)}`;
     s = String(s || '').replace(/[.:]+$/, '');
     return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '');
   };
+  /* short labels on the header photo; a long feature line must never be cut in the middle of a phrase */
+  const CHIP_TX = {
+    'itrans-transport-management': ['Lorry receipts', 'Full and part load'],
+    'school-management-application': ['18+ modules', 'Online admission'],
+    'mlm-software': ['Custom plan design', 'Network tree view'],
+    'online-exam-portal': ['Question bank', 'Student registration'],
+    'transport-and-logistics': ['Full and part load', 'Lorry receipts'],
+    'direct-selling-and-mlm': ['Custom plan design', 'Network view'],
+    'energy-and-power': ['Live dashboards', 'Limit alerts'],
+    'healthcare-and-clinics': ['Online booking', 'Patient records']
+  };
+  const chipT = (f) =>
+    shortT(String(f).split(/[.,:;(]/)[0], 30).replace(/(\s+(and|or|to|of|the|a|an|so|from|with|for|in|on|when))+$/i, '');
   function enhancePost(root) {
     const tx = (n) => (n.textContent || '').trim();
     const first = root.firstElementChild;
@@ -696,7 +709,7 @@ ${fab(s)}`;
       if (ul) o.feats = [...ul.children].slice(0, 8).map(tx);
       kill(ol);
       kill(ul);
-      o.chips = o.feats.slice(0, 2).map((f) => shortT(f, 30));
+      o.chips = CHIP_TX[i.slug] || o.feats.slice(0, 2).map(chipT);
       o.menu = o.feats.slice(0, 5).map((f) => f.split(/\s+/).slice(0, 3).join(' '));
     } else if (t === 'post') {
       const hs = [...root.querySelectorAll('h2')];
@@ -1141,7 +1154,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
           : `<div class="lp-cards lp-list" id="lg">${it.map((x) => lcard(x)).join('')}</div>${it.length > 12 ? `<p class="lp-all"><button type="button" class="btn ghost" id="lmore">${TV('showMore', 'Show more')}</button></p>` : ''}`,
       im = (it.find((x) => x.image) || {}).image || FALLIMG.post;
     return layout(
-      `<div class="lp lp-list-pg">${phero(L[0], L[0], L[1], im, [[it.length + ' ' + L[0], 'star']])}<section class="lp-sec"><div class="w">${it.length ? g : `<p class="lead">${TV('emptyText', 'Nothing here yet. Please check back soon.')}</p>`}</div></section></div>`,
+      `<div class="lp lp-list-pg">${phero(L[0], L[0], L[1], im, [[it.length + ' ' + (t === 'service' ? 'Services' : L[0]), 'star']])}<section class="lp-sec"><div class="w">${it.length ? g : `<p class="lead">${TV('emptyText', 'Nothing here yet. Please check back soon.')}</p>`}</div></section></div>`,
       { title: L[0] + ' | ' + db.settings.brand }
     );
   }
@@ -1641,7 +1654,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/js/content.js?v=131';
+          x.src = 'assets/js/content.js?v=132';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });
