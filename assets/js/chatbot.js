@@ -236,7 +236,7 @@
     ...pub('casestudy')
   ];
   const byTitle = (t) => everything().find((i) => eq(nice(i.title), t) || eq(i.title, t));
-  const uurl = (i) => `detail.html?t=${i.type}&s=${encodeURIComponent(i.slug)}`;
+  const uurl = (i) => (i.type === 'page' && i.slug === 'about' ? 'about-us.html' : `detail.html?t=${i.type}&s=${encodeURIComponent(i.slug)}`);
   function best(t, pool) {
     const w = words(t);
     let b = null,
@@ -550,7 +550,7 @@
     if (/career|job|hiring|vacanc|intern/i.test(t))
       return [
         'We hire developers, designers and marketers from time to time. See current openings on our careers page.',
-        [{ t: 'View careers', href: 'list.html?t=job' }, 'Main menu']
+        [{ t: 'View careers', href: 'careers.html' }, 'Main menu']
       ];
     const it = best(t);
     if (it) return [infoOf(it), itemOpts(it)];

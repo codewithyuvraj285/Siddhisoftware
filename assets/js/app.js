@@ -156,7 +156,12 @@
 /* Siddhi Softwares website. Plain HTML/CSS/JS, no build step.
    Content comes from assets/js/content.js (frontend-only; there is no website backend). */
 (() => {
-  const Q = new URLSearchParams(location.search),
+  /* clean page names: about-us.html, careers.html ... (each sets data-q on <body>) */
+  const CLEAN = { 't=page&s=about': 'about-us.html', 't=service': 'services.html', 't=solution': 'solutions.html', 't=industry': 'industries.html', 't=product': 'products.html', 't=casestudy': 'case-studies.html', 't=post': 'insights.html', 't=job': 'careers.html' };
+  const OWN = document.body.dataset.q,
+    OLD = !OWN && /(list|detail)(\.html)?$/.test(location.pathname) && CLEAN[location.search.slice(1)];
+  if (OLD) location.replace(OLD); /* old address -> new one */
+  const Q = new URLSearchParams(OWN || location.search),
     PAGE = document.body.dataset.page;
   const esc = (s) =>
     String(s == null ? '' : s).replace(
@@ -233,8 +238,8 @@
       .sort((a, b) =>
         t === 'post' || t === 'job' ? String(b.date).localeCompare(a.date) : (a.order || 0) - (b.order || 0)
       );
-  const url = (i) => `detail.html?t=${i.type}&s=${encodeURIComponent(i.slug)}`,
-    lst = (t) => `list.html?t=${t}`;
+  const url = (i) => CLEAN[`t=${i.type}&s=${i.slug}`] || `detail.html?t=${i.type}&s=${encodeURIComponent(i.slug)}`,
+    lst = (t) => CLEAN['t=' + t] || `list.html?t=${t}`;
   const SV = (k, d) => esc((db.settings && db.settings[k]) || d),
     LOGO = () => {
       const l = String((db.settings && db.settings.logo) || 'assets/img/brand/logo.png');
@@ -409,7 +414,7 @@
     const s = db.settings,
       fl = lines(
         s.footLinks ||
-          'About us | detail.html?t=page&s=about\nCareers | @job\nContact us | contact.html\nSchedule a demo | schedule.html\nCase studies | @casestudy\nLocations | @location\nInsights | @post'
+          'About us | about-us.html\nCareers | @job\nContact us | contact.html\nSchedule a demo | schedule.html\nCase studies | @casestudy\nLocations | @location\nInsights | @post'
       ),
       ph = esc(s.phone || ''),
       words = String(s.footerWords || '')
@@ -448,7 +453,7 @@
       .join('');
     document.title = o.title || s.defaultTitle || s.brand;
     return `${s.announcement ? `<div class="ann">${esc(s.announcement)}</div>` : ''}<header class="hd"><div class="w hin"><a class="logo" href="index.html"><img src="${LOGO()}" alt="" width="53" height="46"><span class="brand-text">${esc(s.brand)}</span></a>
-<nav class="nav" id="nav" aria-label="Main">${navOn('product') ? dd('product') : ''}${navOn('service') ? dd('service') : ''}${navOn('solution') ? dd('solution') : ''}${navOn('industry') ? dd('industry') : ''}<a href="${lst('casestudy')}">${SV('navCase', 'Case studies')}</a><a href="${lst('post')}">${SV('navInsights', 'Insights')}</a><a href="detail.html?t=page&s=about">${SV('navAbout', 'About')}</a><a href="${lst('job')}">${SV('navCareers', 'Careers')}</a><a class="mdemo" href="schedule.html">${SV('navDemo', 'Schedule Demo')}</a><a class="mdemo" href="contact.html?quote=1">${SV('navQuote', 'Quotation')}</a></nav>
+<nav class="nav" id="nav" aria-label="Main">${navOn('product') ? dd('product') : ''}${navOn('service') ? dd('service') : ''}${navOn('solution') ? dd('solution') : ''}${navOn('industry') ? dd('industry') : ''}<a href="${lst('casestudy')}">${SV('navCase', 'Case studies')}</a><a href="${lst('post')}">${SV('navInsights', 'Insights')}</a><a href="about-us.html">${SV('navAbout', 'About')}</a><a href="${lst('job')}">${SV('navCareers', 'Careers')}</a><a class="mdemo" href="schedule.html">${SV('navDemo', 'Schedule Demo')}</a><a class="mdemo" href="contact.html?quote=1">${SV('navQuote', 'Quotation')}</a></nav>
 <div class="tools"><button class="ibtn" id="th" aria-label="${TV('darkMode', 'Dark mode')}">☾</button><a class="btn sm ghost tdemo" href="schedule.html">${SV('navDemo', 'Schedule Demo')}</a><a class="btn sm" href="contact.html?quote=1">${SV('navQuote', 'Quotation')}</a><button class="ibtn burger" id="bg" aria-label="${TV('menu', 'Menu')}">☰</button></div></div></header>
 <main>${inner}${PAGE === 'home' ? localSeo() : ''}</main>
 <section class="cta" ${secOn('cta') ? '' : 'hidden'}><div class="w"><h2>${SV('ctaTitle', "Have an idea? Let's build it together.")}</h2><p>${SV('ctaSub', 'Tell us what you need. We reply within one working day.')}</p><div class="acts" style="justify-content:center;margin-top:0"><a class="btn" href="contact.html?quote=1">${SV('ctaButton', 'Get a free quote')}</a><a class="btn ghost cdemo" href="schedule.html">${SV('ctaDemo', 'Schedule a demo')}</a></div></div></section>
@@ -1140,7 +1145,7 @@ ${pl.length ? `<section class="sec" id="plans" ${secOn('plans') ? '' : 'hidden'}
       .join('')}</div>${lall('industry')}</div></section>
 <section class="sec" ${secOn('process') ? '' : 'hidden'}><div class="w"><h2>${SV('processTitle', 'How we work')}</h2><ol class="steps">${pr.map((a) => `<li><h3>${esc(a[0])}</h3><p class="lead">${esc(a[1] || '')}</p></li>`).join('')}</ol></div></section>
 ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><div class="w"><h2>${esc(s.storiesTitle)}</h2><div class="g g3">${ts.map((t) => `<div class="story"><i>${stars(t.metric)}</i><q>${esc(t.title)}</q><small>${esc(t.client)}</small></div>`).join('')}</div></div></section>` : ''}
-<section class="sec" ${secOn('about') ? '' : 'hidden'}><div class="w two"><div><h2>${esc(s.aboutTitle)}</h2></div><div><p class="lead">${esc(s.aboutText)}</p><a class="btn ghost" href="detail.html?t=page&s=about">${TV('aboutButton', 'About us')}</a></div></div></section>
+<section class="sec" ${secOn('about') ? '' : 'hidden'}><div class="w two"><div><h2>${esc(s.aboutTitle)}</h2></div><div><p class="lead">${esc(s.aboutText)}</p><a class="btn ghost" href="about-us.html">${TV('aboutButton', 'About us')}</a></div></div></section>
 <section class="sec soft" ${secOn('cases') ? '' : 'hidden'}><div class="w">${lhd(TV('homeCaseK', 'Case studies'), SV('headCase', 'Case studies'))}<div class="lp-cards">${cs.map((x) => lcard(x)).join('')}</div>${lall('casestudy')}</div></section>
 <section class="sec soft" ${secOn('faq') ? '' : 'hidden'}><div class="w">${faq(s.faq)}</div></section>`);
   }
@@ -1523,7 +1528,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
         own ||
         (PAGE === 'home' || file === 'index.html'
           ? base + '/'
-          : base + '/' + file + (/^(contact|schedule)\.html$/.test(file) ? '' : location.search));
+          : base + '/' + file + (OWN || /^(contact|schedule)\.html$/.test(file) ? '' : location.search));
     if (PAGE === 'home') document.title = S.HOME.title;
     const meta = (n, v, a) => {
       if (!v) return;
@@ -1570,7 +1575,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
     } else if (PAGE === 'contact') ld.push(S.entity());
     const crumbList = [['Home', base + '/']];
     if (TYPE_LBL[Q.get('t')] && (PAGE === 'detail' || PAGE === 'list'))
-      crumbList.push([TYPE_LBL[Q.get('t')], base + '/list.html?t=' + Q.get('t')]);
+      crumbList.push([TYPE_LBL[Q.get('t')], base + '/' + lst(Q.get('t'))]);
     if (it) {
       crumbList.push([it.title, can]);
       ld.push(S.breadcrumb(crumbList));
@@ -1654,7 +1659,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/js/content.js?v=132';
+          x.src = 'assets/js/content.js?v=133';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });

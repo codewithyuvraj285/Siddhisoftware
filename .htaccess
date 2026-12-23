@@ -4,6 +4,31 @@ RewriteEngine On
 # Retire the old Raipur-targeted landing page and consolidate signals to the statewide service page.
 RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
 RewriteRule ^software-company-raipur/?$ https://siddhisoftwares.com/software-development-company-chhattisgarh/ [R=301,L]
+# Old addresses -> clean page names
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=page&s=about$
+RewriteRule ^detail\.html$ https://siddhisoftwares.com/about-us.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=service$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/services.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=solution$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/solutions.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=industry$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/industries.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=product$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/products.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=casestudy$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/case-studies.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=post$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/insights.html? [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
+RewriteCond %{QUERY_STRING} ^t=job$
+RewriteRule ^list\.html$ https://siddhisoftwares.com/careers.html? [R=301,L]
 # 1) http -> https  2) www -> non-www  (one canonical address: https://siddhisoftwares.com)
 RewriteCond %{HTTP_HOST} ^(www\.)?siddhisoftwares\.com$ [NC]
 RewriteCond %{HTTPS} off
