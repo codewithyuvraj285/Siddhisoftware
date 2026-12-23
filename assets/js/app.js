@@ -1503,7 +1503,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
           : null,
       base = S.PROD_URL,
       abs = S.abs;
-    /* canonical always uses the production address from seo-config.js, never the address the page happens to be opened on (GitHub Pages, localhost) */
+    /* canonical always uses the production address from assets/js/seo-config.js, never the address the page happens to be opened on (GitHub Pages, localhost) */
     const file = location.pathname.split('/').pop() || 'index.html',
       own = it && it.canonical && /^https?:\/\//.test(it.canonical) ? it.canonical : '',
       can =
@@ -1603,7 +1603,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       sc.text = JSON.stringify(o);
       H.append(sc);
     });
-    /* analytics and custom head code only on the production domain, only when an ID has been added (seo-config.js or Admin > Settings) */
+    /* analytics and custom head code only on the production domain, only when an ID has been added (assets/js/seo-config.js or Admin > Settings) */
     const ga = s.gaId || S.GA4_ID;
     if (live && !loc) {
       if (/^G-[A-Z0-9]+$/i.test(ga || '')) {
@@ -1641,7 +1641,7 @@ ${ts.length ? `<section class="sec soft" ${secOn('stories') ? '' : 'hidden'}><di
       ? Promise.resolve()
       : new Promise((r) => {
           const x = document.createElement('script');
-          x.src = 'assets/js/content.js?v=130';
+          x.src = 'assets/js/content.js?v=131';
           x.onload = x.onerror = () => r();
           document.head.append(x);
         });

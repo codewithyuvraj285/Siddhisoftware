@@ -8,7 +8,7 @@
    Result.kind: 'ok' | 'invalid' | 'conflict' | 'auth' | 'rate' | 'server' | 'network' | 'unsupported'
    A page may show success ONLY when result.ok is true (the server answered 2xx).
 
-   Settings come from config.js (window.SITE_CONFIG):
+   Settings come from assets/js/config.js (window.SITE_CONFIG):
      TASK_TRACKER_URL    base URL of the website integration (HTTPS)
      TASK_TRACKER_PATHS  { leads, demos, applications, booked }  paths below the base URL ('' = not available)
 
